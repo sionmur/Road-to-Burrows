@@ -19,6 +19,6 @@ service cloud.firestore {
 
     // Gedeelde workouts en de groepsfoto/quote.
     match /templates/{id} { allow read, write: if signedIn(); }
-    match /settings/{id} { allow read: if signedIn(); allow write: if signedIn() && request.resource.size() < 900000; }
+    match /settings/{id} { allow read: if signedIn(); allow write: if signedIn(); }
   }
 }
