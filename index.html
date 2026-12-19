@@ -255,7 +255,7 @@ function streak(uid){ const wk=new Set((S.sessions[uid]||[]).map(s=>weekKey(s.da
   if(!wk.has(key(t))) t.setDate(t.getDate()-7); while(wk.has(key(t))){ n++; t.setDate(t.getDate()-7); } return n; }
 const SIL = `<svg viewBox="0 0 100 110" fill="currentColor" aria-hidden="true"><ellipse cx="50" cy="38" rx="21" ry="25"/><path d="M8 110c2-26 19-40 42-40s40 14 42 40z"/></svg>`;
 function viewHero(){
-  const H=S.hero||{}, url=H.photoId?"/_blob/"+encodeURIComponent(H.photoId):null, mine=sessionsOf(S.uid);
+  const H=S.hero||{}, url=(H.photoUrl&&/^(data:image\/|https:)/.test(H.photoUrl))?H.photoUrl:(H.photoId?"/_blob/"+encodeURIComponent(H.photoId):null), mine=sessionsOf(S.uid);
   const month=mine.filter(s=>s.date.slice(0,7)===today().slice(0,7)).length;
   const hts=[["190",0],["180",120],["170",240]].map(([l,y])=>`<span class="ht" style="top:${y+4}px">${l}</span>`).join("");
   return `<section class="hero" aria-label="Motivatie">
@@ -277,7 +277,7 @@ async function uploadPhoto(file){
     c.getContext("2d").drawImage(img,0,0,c.width,c.height);
     const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));
     const res=await S.assets.upload(blob);
-    await dbSet("settings/hero", {...S.hero, photoId:res.id, updatedBy:S.uid, updatedAt:Date.now()});
+    await dbSet("settings/hero", {...S.hero, photoId:res.id, photoUrl:/^data:/.test(res.url||"")?res.url:null, updatedBy:S.uid, updatedAt:Date.now()});
     toast("Foto staat erin");
   }catch(e){ console.error(e); toast("Uploaden mislukt: "+(e.message||e)); }
 }
@@ -661,7 +661,8 @@ const A = {
       <ol class="steps"><li>Alleen de eerste keer: open de app op claude.ai, tik rechtsboven op <b>Share</b> en zet de toegang op <b>iedereen met de link</b> als <b>Editor</b>, of nodig je vrienden per e-mail uit als Editor.</li>
       <li>Stuur ze de link via WhatsApp of plak hem waar je wilt.</li>
       <li>Je vrienden loggen in met hun Claude-account, vullen hun naam in en staan meteen onder Vrienden.</li></ol>
-      <div class="row" style="margin-top:14px"><button class="btn grow" data-a="dClose">Sluiten</button></div>`; $("dlg").showModal(); },
+      <div class="row" style="margin-top:14px">${window.RTB_signOut?`<button class="btn grow" data-a="signOut">Uitloggen</button>`:""}<button class="btn grow" data-a="dClose">Sluiten</button></div>`; $("dlg").showModal(); },
+  signOut(){ window.RTB_signOut?.(); },
   async shareNative(){ if(navigator.share){ try{ await navigator.share({title:"Road to Burrows", text:shareText(), url:APP_URL}); return; }catch(e){ if(e.name==="AbortError") return; } } A.copyLink(); },
   async copyLink(){ try{ await navigator.clipboard.writeText(APP_URL); toast("Link gekopieerd"); }
     catch{ const i=$("shareUrl"); if(i){ i.focus(); i.select(); try{ document.execCommand("copy"); toast("Link gekopieerd"); }catch{ toast("Selecteer en kopieer de link"); } } } },
