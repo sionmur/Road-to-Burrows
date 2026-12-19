@@ -11,7 +11,10 @@
   #rtbLogin h1 span{color:#f26b1d}
   #rtbLogin p{color:#c9c5bf;margin:0 0 22px;line-height:1.45}
   #rtbLogin button{width:100%;min-height:52px;border:0;border-radius:12px;background:#f26b1d;color:#fff;font:700 18px/1 'Barlow Condensed',sans-serif;letter-spacing:.4px;cursor:pointer}
-  #rtbLogin .err{color:#ff9b6b;margin-top:14px;font-size:14px}
+  #rtbLogin .err{color:#ff9b6b;margin-top:14px;font-size:14px;line-height:1.4}
+  #rtbLogin .gbtn{display:flex;justify-content:center;min-height:44px;margin-bottom:12px}
+  #rtbLogin .alt{background:none;border:1px solid rgba(255,255,255,.3);min-height:44px;font-size:15px;margin-top:4px}
+  #rtbLogin .hint{font-size:13px;color:#a9a59f;margin-top:16px}
   #rtbLogin::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(135deg,#f26b1d 0 14px,#151515 14px 28px)}`;
   document.head.appendChild(style);
 
@@ -39,14 +42,29 @@
     auth.onAuthStateChanged(async u=>{
       if(u){ document.getElementById("rtbLogin")?.remove(); await seed(u); resolve(u); return; }
       const show = ()=>{
+        const inApp = /FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|; wv\)/i.test(navigator.userAgent);
         const el = overlay(`<p>Log je workouts, volg de 8-rep max van je crew en stuur elkaar opmerkingen.</p>
-          <button id="rtbGo">Inloggen met Google</button><div class="err" id="rtbErr"></div>`);
+          ${cfg.googleClientId ? `<div class="gbtn" id="rtbG"></div><button class="alt" id="rtbGo">Lukt het niet? Andere manier</button>` : `<button id="rtbGo">Inloggen met Google</button>`}
+          <div class="err" id="rtbErr"></div>
+          ${inApp ? `<div class="hint">Open deze link in Safari of Chrome; inloggen werkt niet in de browser van een app.</div>` : ""}`);
+        const err = m => el.querySelector("#rtbErr").textContent = m;
+        // 1) Google Identity Services: token komt direct in deze pagina, geen omweg via firebaseapp.com (werkt ook in Safari)
+        if(cfg.googleClientId){
+          const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+          s.onload = ()=>{
+            google.accounts.id.initialize({ client_id: cfg.googleClientId, ux_mode: "popup", auto_select: false,
+              callback: r => auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(r.credential)).catch(e=>err("Inloggen mislukt: " + (e.message || e.code))) });
+            google.accounts.id.renderButton(el.querySelector("#rtbG"), { theme:"filled_black", size:"large", shape:"pill", text:"signin_with", locale:"nl", width: 280 });
+          };
+          s.onerror = ()=>err("Google-knop kon niet laden. Probeer de andere manier.");
+          document.head.appendChild(s);
+        }
+        // 2) Firebase-pop-up als reserve (geen redirect: die breekt in Safari door gescheiden opslag)
         el.querySelector("#rtbGo").onclick = async ()=>{
-          const p = new firebase.auth.GoogleAuthProvider();
-          try{ await auth.signInWithPopup(p); }
+          try{ await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
           catch(e){
-            if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/cancelled-popup-request"].includes(e.code)) return auth.signInWithRedirect(p);
-            if(e.code !== "auth/popup-closed-by-user") el.querySelector("#rtbErr").textContent = "Inloggen mislukt: " + (e.message || e.code);
+            if(e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") return;
+            err(e.code === "auth/popup-blocked" ? "Je browser blokkeert het inlogvenster. Sta pop-ups toe of gebruik de Google-knop." : "Inloggen mislukt: " + (e.message || e.code));
           }
         };
       };
