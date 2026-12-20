@@ -155,6 +155,13 @@ dialog .dc{padding:18px}
 .inmate{font-family:var(--sten);color:var(--or2);font-size:13px;letter-spacing:.5px}
 @media(max-width:520px){.hero{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px;padding:12px}.hstats{grid-template-columns:1fr 1fr 1fr}.hstats b{font-size:20px}.hq blockquote::before{font-size:40px}}
 
+/* eerdere training */
+.pastbtn{margin-top:10px;justify-content:space-between;border-style:dashed;background:transparent}
+.pastbtn .muted{font-size:13px;font-weight:500}
+.pastbadge{display:inline-block;background:var(--steel);color:#fff;font:700 13px/1 var(--head);letter-spacing:.4px;padding:6px 10px;border-radius:8px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1 Barlow,sans-serif;cursor:pointer}
+.chip.on{background:var(--or);border-color:var(--or);color:#fff}
 /* delen */
 .hright{display:flex;align-items:center;gap:12px}
 .sharebtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:0;background:var(--or);color:#fff;font:700 15px/1 var(--head);letter-spacing:.3px;cursor:pointer}
@@ -221,6 +228,8 @@ function shareBlock(big){
     <div class="linkbox"><input class="f" id="shareUrl" readonly value="${APP_URL}" aria-label="Link naar de app"><button class="btn" data-a="copyLink">Kopieer</button></div>
   </div>`;
 }
+function shiftDate(ds, days){ const [y,m,d]=ds.split("-").map(Number); const t=new Date(y,m-1,d+days); return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); }
+function longDate(ds){ const [y,m,d]=ds.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("nl-NL",{weekday:"short",day:"numeric",month:"short"}); }
 const plural = (n,a,b) => n+" "+(n===1?a:b);
 const uidGen = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const initials = n => (n||"?").trim().split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
@@ -312,8 +321,8 @@ function best(uid, ex, before){
     if(h.max2x8!=null && (b28==null||h.max2x8>b28)) b28=h.max2x8; }
   return {max8:b8, max2x8:b28};
 }
-function lastSets(uid, ex, excludeId){
-  for(const s of sessionsOf(uid)){ if(s.id===excludeId) continue;
+function lastSets(uid, ex, excludeId, before){
+  for(const s of sessionsOf(uid)){ if(s.id===excludeId || (before && s.date>=before)) continue;
     const e=(s.exercises||[]).find(e=>e.name===ex && (e.sets||[]).some(x=>num(x.w)!=null));
     if(e) return {date:s.date, sets:e.sets.filter(x=>num(x.w)!=null||num(x.r)!=null)}; }
   return null;
@@ -364,6 +373,7 @@ function viewTrain(){
       <span><h3>${esc(t.name)}</h3><div class="ex">${esc(t.exercises.map(e=>e.name).join(" · "))}</div>
       <div class="ex">${last?"Laatst: "+fmtDate(last.date):"Nog niet gedaan"}</div></span><span class="go">›</span></button>`;
   }).join("") + `</div>`;
+  if(S.templates.length) h += `<button class="btn wide pastbtn" data-a="pastOpen">＋ Eerdere training toevoegen <span class="muted">vergeten te loggen?</span></button>`;
   h += `<div class="row" style="margin-top:12px"><button class="btn sm" data-a="newTpl">+ Nieuwe workout</button>${S.templates.length?`<button class="btn sm ghost" data-a="editTpl">Workout aanpassen</button>`:""}</div>`;
   h += `<h2 class="sec">Jouw trainingen</h2>`;
   h += mine.length ? `<div class="card">${mine.slice(0,15).map(s=>sessRow(s,true)).join("")}</div>` : `<div class="card empty">Nog niets gelogd.</div>`;
@@ -378,8 +388,10 @@ function sessRow(s, own){
 }
 
 // ---------- workout invullen (1 oefening per scherm)
-function startWorkout(t){
-  S.W = { id:uidGen(), templateId:t.id, name:t.name, date:today(), idx:0, note:"", editing:false,
+const cutoff = W => (W.editing||W.past) ? W.date : null;
+function startWorkout(t, date){
+  const past = !!date && date < today();
+  S.W = { id:uidGen(), templateId:t.id, name:t.name, date:past?date:today(), past, idx:0, note:"", editing:false,
     ex: t.exercises.map(e=>({ name: e.slot ? "" : e.name, slot: e.slot||null, sets:[{w:"",r:""},{w:"",r:""}] })) };
   saveDraft(); render(); window.scrollTo(0,0);
 }
@@ -388,6 +400,7 @@ function viewWorkout(){
   const dots = W.ex.map((x,i)=>`<button aria-label="Oefening ${i+1}" class="${i===W.idx?"cur":x.sets.some(s=>num(s.w)!=null&&num(s.r)!=null)?"done":""}" data-a="goto" data-i="${i}"></button>`).join("");
   let h = `<div class="wo-top"><button class="btn sm ghost" data-a="woClose">✕ Sluiten</button><div class="dots">${dots}</div></div>
     <div class="card">
+    ${W.past&&!W.editing?`<div class="pastbadge">Training van ${esc(longDate(W.date))}</div>`:""}
     <div class="muted">${esc(W.name)} · oefening ${W.idx+1} van ${n}</div>`;
   if(e.slot && !e.name){
     const opts = (LIBRARY[e.slot]||ALL_EX);
@@ -396,8 +409,8 @@ function viewWorkout(){
       <div class="wo-nav"><button class="btn" data-a="prev" ${W.idx?"":"disabled"}>‹ Vorige</button><button class="btn" data-a="next">Overslaan ›</button></div></div>`;
     return h;
   }
-  const last = lastSets(S.uid, e.name, W.editing?W.id:null);
-  const b = best(S.uid, e.name, W.editing?W.date:null);
+  const last = lastSets(S.uid, e.name, W.editing?W.id:null, cutoff(W));
+  const b = best(S.uid, e.name, cutoff(W));
   const nowR = rm8(e.sets);
   h += `<h2 class="exname">${esc(e.name)}</h2>${e.slot?`<button class="btn sm ghost" data-a="reslot" style="padding:0">wissel oefening</button>`:""}
     <div class="exmeta">
@@ -439,8 +452,8 @@ function viewWorkout(){
 function viewFinish(){
   const W=S.W;
   const lines = W.ex.filter(e=>e.name && e.sets.some(s=>num(s.w)!=null&&num(s.r)!=null)).map(e=>{
-    const r=rm8(e.sets), b=best(S.uid,e.name,W.editing?W.date:null);
-    const hasHist = history(S.uid,e.name).some(h=>!W.editing||h.date<W.date);
+    const r=rm8(e.sets), b=best(S.uid,e.name,cutoff(W));
+    const hasHist = history(S.uid,e.name).some(h=>!cutoff(W)||h.date<W.date);
     const pr = hasHist && prList(b, r).some(x=>x.startsWith("PR"));
     return `<tr><td>${esc(e.name)}${pr?' <span class="pr">PR</span>':""}</td><td>${kg(r.max8)}</td><td>${kg(r.max2x8)}</td></tr>`;
   }).join("");
@@ -602,6 +615,20 @@ const A = {
     if(await dbSet("profiles/"+S.uid, p)){ S.profiles[S.uid]=p; render(); } },
   start(el){ const t=S.templates.find(x=>x.id===el.dataset.id); if(!t) return;
     if(loadDraft() && !confirmInline("Je hebt nog een training bezig. Die wordt vervangen.")) return; startWorkout(t); },
+  pastOpen(){ const y=shiftDate(today(),-1);
+    const quick=[-1,-2,-3,-7].map(d=>shiftDate(today(),d));
+    $("dlgc").innerHTML=`<h2 style="font-size:26px">Eerdere training</h2>
+      <p class="muted">Vul een training in die je al gedaan hebt. Tips en PR's kijken alleen naar wat je vóór die dag deed.</p>
+      <label class="l" for="pDate">Datum</label><input class="f" type="date" id="pDate" value="${y}" max="${today()}">
+      <div class="chips">${quick.map((d,i)=>`<button class="chip${i===0?" on":""}" data-a="pastDay" data-d="${d}">${i===0?"Gisteren":i===1?"Eergisteren":esc(longDate(d))}</button>`).join("")}</div>
+      <label class="l" for="pTpl">Workout</label><select class="f" id="pTpl">${S.templates.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("")}</select>
+      <div class="row" style="margin-top:16px"><button class="btn grow" data-a="dClose">Annuleren</button><button class="btn pri grow" data-a="pastGo">Invullen ›</button></div>`;
+    $("dlg").showModal(); },
+  pastDay(el){ $("pDate").value=el.dataset.d; document.querySelectorAll("#dlgc .chip").forEach(c=>c.classList.toggle("on",c===el)); },
+  pastGo(){ const d=$("pDate").value, t=S.templates.find(x=>x.id===$("pTpl").value);
+    if(!d) return toast("Kies een datum"); if(d>today()) return toast("Die datum ligt in de toekomst"); if(!t) return;
+    if(loadDraft() && !confirmInline("Je hebt nog een training bezig. Die wordt vervangen.")) return;
+    $("dlg").close(); startWorkout(t, d); },
   resume(){ S.W=loadDraft(); render(); },
   discard(){ S.W=null; saveDraft(); render(); },
   woClose(){ S.W=null; render(); toast("Bewaard als concept"); },
@@ -613,7 +640,7 @@ const A = {
     v=Math.round((v+d)*100)/100; if(k==="r") v=Math.max(0,v); s[k]=String(v).replace(".",","); saveDraft(); render(); },
   addSet(){ const e=S.W.ex[S.W.idx]; e.sets.push({w:e.sets.at(-1)?.w||"",r:""}); saveDraft(); render(); },
   delSet(){ const e=S.W.ex[S.W.idx]; if(e.sets.length>1) e.sets.pop(); saveDraft(); render(); },
-  copyLast(){ const e=S.W.ex[S.W.idx], l=lastSets(S.uid,e.name,S.W.editing?S.W.id:null); if(!l) return;
+  copyLast(){ const e=S.W.ex[S.W.idx], l=lastSets(S.uid,e.name,S.W.editing?S.W.id:null,cutoff(S.W)); if(!l) return;
     e.sets=l.sets.map(s=>({w:String(s.w??"").replace(".",","), r:String(s.r??"")})); saveDraft(); render(); },
   reslot(){ const e=S.W.ex[S.W.idx]; e.name=""; saveDraft(); render(); },
   addEx(){ const opts=ALL_EX; $("dlgc").innerHTML=`<h2 style="font-size:24px">Oefening toevoegen</h2><label class="l" for="addSel">Oefening</label>
@@ -684,7 +711,7 @@ document.addEventListener("input", e=>{
   const el=e.target;
   if(S.W && el.dataset.k && el.closest(".set")){ const s=S.W.ex[S.W.idx].sets[+el.dataset.i]; s[el.dataset.k]=el.value; saveDraft();
     // PR-badges en vinkje live bijwerken zonder het veld opnieuw te tekenen
-    const e2=S.W.ex[S.W.idx], b=best(S.uid,e2.name,S.W.editing?S.W.date:null), prs=prList(b, rm8(e2.sets));
+    const e2=S.W.ex[S.W.idx], b=best(S.uid,e2.name,cutoff(S.W)), prs=prList(b, rm8(e2.sets));
     $("prs").innerHTML=prs.map(p=>`<span class="pr">${esc(p)}</span>`).join("");
     el.closest(".set").classList.toggle("ok", num(s.w)!=null&&num(s.r)!=null);
     document.querySelectorAll(".dots button")[S.W.idx]?.classList.toggle("done", e2.sets.some(x=>num(x.w)!=null&&num(x.r)!=null));
