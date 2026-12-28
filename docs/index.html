@@ -472,14 +472,15 @@ async function saveProfile(patch){ const p={...me(), ...patch}; if(await dbSet("
 const byName = (a,b) => nameOf(a).localeCompare(nameOf(b));
 // Vriendschap is wederzijds: alleen als jullie elkaar allebei hebben toegevoegd.
 // Wie iemand verwijdert of weigert, zet hem in 'ignored': de ander ziet hem dan niet meer.
-const accepts = id => { const f=S.profiles[id]?.friends; return !Array.isArray(f) || f.includes(S.uid); }; // nog niet gemigreerd = oude groep, accepteert iedereen
+// 'buddies' = wie je zelf hebt toegevoegd of geaccepteerd (het oude veld 'friends' was automatisch gevuld en telt niet meer)
+const accepts = id => (S.profiles[id]?.buddies||[]).includes(S.uid);
 const blockedBy = id => (S.profiles[id]?.ignored||[]).includes(S.uid);
 const named = id => id!==S.uid && !!S.profiles[id]?.name;
-const myFriends = () => new Set(me().friends||[]);
+const myFriends = () => new Set(me().buddies||[]);
 function friendIds(){ return [...myFriends()].filter(id=>named(id) && accepts(id) && !blockedBy(id)); }
 function crew(){ return [S.uid, ...friendIds()]; }
 function pendingIds(){ const f=myFriends(), ig=new Set(me().ignored||[]);   // verzoeken aan mij
-  return Object.keys(S.profiles).filter(id=>named(id) && !f.has(id) && !ig.has(id) && Array.isArray(S.profiles[id].friends) && S.profiles[id].friends.includes(S.uid) && !blockedBy(id)); }
+  return Object.keys(S.profiles).filter(id=>named(id) && !f.has(id) && !ig.has(id) && accepts(id) && !blockedBy(id)); }
 function sentIds(){ return [...myFriends()].filter(id=>named(id) && !accepts(id) && !blockedBy(id)); }   // mijn verzoeken
 function otherIds(){ const f=myFriends(), pend=new Set(pendingIds()); return Object.keys(S.profiles).filter(id=>named(id) && !f.has(id) && !pend.has(id) && !blockedBy(id)); }
 // workouts op je hoofdscherm: standaard (zonder eigenaar) die je niet verborgen hebt + je eigen
@@ -548,9 +549,8 @@ function render(){
     const cats=JSON.parse(JSON.stringify(me().libCats||{}));
     for(const [c,v] of Object.entries(S.lib?.cats||{})) for(const n of v) if(used.has(n) && !inBase(n) && !(cats[c]||[]).includes(n)) (cats[c]=cats[c]||[]).push(n);
     saveProfile({libCats:cats, libV2:true}).then(render); }
-  if(!Array.isArray(me().friends) && !S.mig){ S.mig=true; saveProfile({friends:Object.keys(S.profiles).filter(id=>id!==S.uid && S.profiles[id].name), ignored:me().ignored||[]}).then(render); }
   const gone=[...myFriends()].filter(blockedBy);
-  if(gone.length && !S.cleaning){ S.cleaning=true; saveProfile({friends:(me().friends||[]).filter(x=>!gone.includes(x))}).finally(()=>{ S.cleaning=false; }); }
+  if(gone.length && !S.cleaning){ S.cleaning=true; saveProfile({buddies:(me().buddies||[]).filter(x=>!gone.includes(x))}).finally(()=>{ S.cleaning=false; }); }
   const pb=$("pfbtn"); pb.textContent=initials(nameOf(S.uid)); pb.classList.toggle("on", S.view==="profile");
   $("who").innerHTML = `<b>${esc(nameOf(S.uid))} <span class="inmate">#${inmateNo(S.uid)}</span></b>${plural(sessionsOf(S.uid).length,"training","trainingen")}`;
   if(S.view==="train") app.innerHTML = S.W ? viewWorkout() : viewTrain();
@@ -1026,7 +1026,7 @@ async function markSeen(){ const p=S.profiles[S.uid]; if(!p) return; const ts=Da
 // ------------------------------------------------------------------ acties
 const A = {
   async saveName(){ const n=$("nm").value.trim(); if(!n) return toast("Vul een naam in");
-    const p={friends:[], ignored:[], ...me(), name:n, joined:S.profiles[S.uid]?.joined||Date.now(), seen:S.profiles[S.uid]?.seen||0};
+    const p={buddies:[], ignored:[], ...me(), name:n, joined:S.profiles[S.uid]?.joined||Date.now(), seen:S.profiles[S.uid]?.seen||0};
     if(await dbSet("profiles/"+S.uid, p)){ S.profiles[S.uid]=p; render(); } },
   start(el){ const t=S.templates.find(x=>x.id===el.dataset.id); if(!t) return;
     if(loadDraft() && !confirmInline("Je hebt nog een training bezig. Die wordt vervangen.")) return; startWorkout(t); },
@@ -1177,13 +1177,13 @@ const A = {
       exp:$("pfExp").value||null, perWeek:num($("pfDays").value), schemes:[...S.pfSch], weightLog:log};
     if(await saveProfile(patch)){ S.pfSch=null; toast("Profiel opgeslagen"); render(); } },
   async frAccept(el){ const id=el.dataset.id, p=me();
-    if(await saveProfile({friends:[...new Set([...(p.friends||[]), id])], ignored:(p.ignored||[]).filter(x=>x!==id)})){ toast(accepts(id)?`${nameOf(id)} is nu je vriend`:`Verzoek verstuurd naar ${nameOf(id)}`); render(); } },
+    if(await saveProfile({buddies:[...new Set([...(p.buddies||[]), id])], ignored:(p.ignored||[]).filter(x=>x!==id)})){ toast(accepts(id)?`${nameOf(id)} is nu je vriend`:`Verzoek verstuurd naar ${nameOf(id)}`); render(); } },
   async frIgnore(el){ const id=el.dataset.id, p=me();
     if(await saveProfile({ignored:[...new Set([...(p.ignored||[]), id])]})){ toast("Verzoek geweigerd"); render(); } },
   async frCancel(el){ const id=el.dataset.id, p=me();
-    if(await saveProfile({friends:(p.friends||[]).filter(x=>x!==id)})){ toast("Verzoek ingetrokken"); render(); } },
+    if(await saveProfile({buddies:(p.buddies||[]).filter(x=>x!==id)})){ toast("Verzoek ingetrokken"); render(); } },
   async frRemove(el){ const id=el.dataset.id, p=me(); if(!confirmInline(`${nameOf(id)} verwijderen? Jullie zien elkaar dan niet meer.`)) return;
-    if(await saveProfile({friends:(p.friends||[]).filter(x=>x!==id), ignored:[...new Set([...(p.ignored||[]), id])]})){ if(S.friend===id) stopFriend(); toast(`${nameOf(id)} is geen vriend meer`); render(); } },
+    if(await saveProfile({buddies:(p.buddies||[]).filter(x=>x!==id), ignored:[...new Set([...(p.ignored||[]), id])]})){ if(S.friend===id) stopFriend(); toast(`${nameOf(id)} is geen vriend meer`); render(); } },
   tUp(el){ const i=+el.dataset.i, a=S.edit.exercises; [a[i-1],a[i]]=[a[i],a[i-1]]; renderEditor(); },
   tDel(el){ S.edit.exercises.splice(+el.dataset.i,1); renderEditor(); },
   tCancel(){ $("dlg").close(); },
