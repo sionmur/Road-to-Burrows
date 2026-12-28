@@ -30,11 +30,23 @@ rep('''  const timer=setTimeout(()=>{ if(!S.ready){ S.err="De gedeelde database 
 '''  const [db,user]=await Promise.all([window.claude.use("db"), window.claude.use("user")]);
   const timer=setTimeout(()=>{ if(!S.ready){ S.err="De database reageert niet. Controleer je internet en probeer het opnieuw."; render(); } },15000);''')
 s = s.replace("Log in bij Claude om je trainingen op te slaan en die van je vrienden te zien.", "Inloggen is nodig om je trainingen op te slaan.")
-rep('<meta name="viewport"', '<meta name="theme-color" content="#151515">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="viewport"')
+rep('<meta name="viewport"', '\n'.join([
+    '<meta name="theme-color" content="#151515">',
+    '<meta name="apple-mobile-web-app-capable" content="yes">',
+    '<meta name="mobile-web-app-capable" content="yes">',
+    '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
+    '<meta name="apple-mobile-web-app-title" content="Burrows">',
+    '<link rel="manifest" href="manifest.webmanifest">',
+    '<link rel="icon" href="icons/icon-192.png">',
+    '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">',
+    '<meta name="viewport"']))
+# service worker: snelle start en werkt bij slecht bereik
+rep('</body>', '<script>if("serviceWorker" in navigator) addEventListener("load", ()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>\n</body>')
 
 out = ROOT / "docs"; out.mkdir(exist_ok=True)
 (out / "index.html").write_text(s, encoding="utf8")
-for f in ["firebase-config.js", "seed.js", "shim.js"]:
+for f in ["firebase-config.js", "seed.js", "shim.js", "manifest.webmanifest", "sw.js"]:
     shutil.copy(ROOT / "web" / f, out / f)
+shutil.copytree(ROOT / "web" / "icons", out / "icons", dirs_exist_ok=True)
 (out / ".nojekyll").write_text("")
 print("docs/ gebouwd")

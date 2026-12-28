@@ -34,8 +34,8 @@ header h1 span{color:var(--or)}
 .who b{display:block;color:#fff;font-size:15px}
 main{max-width:760px;margin:0 auto;padding:16px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 8px;color:var(--dim);text-decoration:none;font-size:12px;font-weight:600;min-height:56px;position:relative}
+  display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;color:var(--dim);text-decoration:none;font-size:11.5px;letter-spacing:-.1px;font-weight:600;min-height:56px;position:relative}
 nav.tabs a svg{width:24px;height:24px}
 nav.tabs a.on{color:var(--or2)}
 nav.tabs a .dot{position:absolute;top:6px;right:calc(50% - 18px);background:var(--or);color:#fff;font-size:10px;border-radius:9px;padding:0 5px;line-height:16px}
@@ -140,7 +140,8 @@ dialog .dc{padding:18px}
 .mugph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mugph .ht{position:absolute;right:6px;font:700 10px/1 Barlow,sans-serif;color:rgba(0,0,0,.6)}
 .mugph svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:78%;color:rgba(0,0,0,.28)}
-.mugph button.chg{position:absolute;left:8px;top:8px;z-index:2;min-height:36px;padding:0 10px;border-radius:9px;border:0;background:rgba(21,21,21,.85);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.chg2{position:relative;z-index:2;align-self:center;margin-top:4px;background:none;border:0;color:#a9a49d;font:600 12px/1 Barlow,sans-serif;cursor:pointer;padding:6px 8px;min-height:30px}
+.chg2:hover{color:#fff}
 .plate{background:#f3f1ec;color:#151515;border-radius:6px;margin-top:-14px;position:relative;z-index:2;align-self:center;width:88%;padding:5px 8px;text-align:center;font-family:var(--sten);font-size:15px;line-height:1.15;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 .plate small{display:block;font-family:Barlow,sans-serif;font-size:11px;font-weight:600;color:#555}
 .hq{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
@@ -156,6 +157,41 @@ dialog .dc{padding:18px}
 .inmate{font-family:var(--sten);color:var(--or2);font-size:13px;letter-spacing:.5px}
 @media(max-width:520px){.hero{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px;padding:12px}.hstats{grid-template-columns:1fr 1fr 1fr}.hstats b{font-size:20px}.hq blockquote::before{font-size:40px}}
 
+/* meting kiezen */
+.mrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.mrow label{font-weight:600;font-size:14px;color:var(--dim);white-space:nowrap}
+.mrow .f{min-height:44px;font-size:15px}
+/* bibliotheek */
+.libhead{display:flex;align-items:center;gap:8px}
+.libtoggle{flex:1;display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;font:700 20px/1.1 var(--head);color:var(--ink);cursor:pointer;text-align:left;min-height:40px}
+.libtoggle .chev{color:var(--or);width:14px}
+.libtoggle .cnt{font:600 13px/1 Barlow,sans-serif;color:var(--dim);background:var(--bg);border-radius:10px;padding:3px 8px}
+.libbody{margin-top:6px}
+.librow{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}
+.libname{flex:1;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;padding:11px 0;text-align:left;color:var(--ink);font-size:15px;cursor:pointer;min-height:44px}
+.libstat{font-size:12px;color:var(--dim);white-space:nowrap}
+.tag{font-style:normal;font-size:11px;font-weight:700;color:var(--or2);background:light-dark(#fdeadf,#3a2418);border-radius:6px;padding:1px 6px;margin-left:4px}
+.libadd{display:flex;gap:8px;margin-top:10px}
+.libadd .f{min-height:42px;font-size:15px}
+.xbtn{min-width:40px;min-height:40px;border:0;background:none;color:var(--dim);font-size:16px;border-radius:10px;cursor:pointer}
+.xbtn:hover{background:var(--bg);color:var(--bad)}
+.btn.danger{color:var(--bad)}
+/* oefening toevoegen in training */
+.axlist{max-height:52vh;overflow:auto;margin:0 -4px;padding:0 4px}
+.axh{font:700 15px/1 var(--head);letter-spacing:.3px;color:var(--dim);margin:12px 0 6px;text-transform:uppercase}
+.axwrap{display:flex;flex-wrap:wrap;gap:6px}
+.axpick{min-height:38px;padding:0 12px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px/1 Barlow,sans-serif;cursor:pointer}
+.axpick:hover{border-color:var(--or)}
+.axnew{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.axnew summary{cursor:pointer;font-weight:600;color:var(--or2);min-height:36px;display:flex;align-items:center}
+.legend .dash{background:repeating-linear-gradient(90deg,var(--dim) 0 5px,transparent 5px 9px)!important}
+/* eerdere training */
+.pastbtn{margin-top:10px;justify-content:space-between;border-style:dashed;background:transparent}
+.pastbtn .muted{font-size:13px;font-weight:500}
+.pastbadge{display:inline-block;background:var(--steel);color:#fff;font:700 13px/1 var(--head);letter-spacing:.4px;padding:6px 10px;border-radius:8px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1 Barlow,sans-serif;cursor:pointer}
+.chip.on{background:var(--or);border-color:var(--or);color:#fff}
 /* delen */
 .hright{display:flex;align-items:center;gap:12px}
 .sharebtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:0;background:var(--or);color:#fff;font:700 15px/1 var(--head);letter-spacing:.3px;cursor:pointer}
@@ -171,18 +207,56 @@ dialog .dc{padding:18px}
 .steps{margin:14px 0 0;padding-left:20px;font-size:14px;line-height:1.5}
 .steps b{color:var(--or2)}
 @media(max-width:520px){.who{display:none}}
+.pfbtn{width:40px;height:40px;flex:none;border-radius:50%;border:2px solid var(--or);background:#2a2c2f;color:var(--or);font:800 16px/1 var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.pfbtn.on{background:var(--or);color:#fff}
+/* leaderboard */
+.lb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lbc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 6px;box-shadow:0 6px 18px -12px rgba(0,0,0,.35)}
+.lbc h4{margin:0;font:700 18px/1.1 var(--head);letter-spacing:.3px}
+.lbc .lbs{font-size:11.5px;color:var(--dim);margin:2px 0 6px}
+.lbr{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.lbr .md{text-align:center;font-size:15px}
+.lbr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbr b{font-family:var(--head);font-size:18px}
+.lbr.me .nm{color:var(--or2);font-weight:700}
+.lbr.gap{border-top:1px dashed var(--line)}
+.lbnone{font-size:13px;color:var(--dim);padding:6px 0 8px;border-top:1px solid var(--line)}
+@media(max-width:380px){.lb{grid-template-columns:1fr}}
+/* rijen met verwijderknop */
+.wrow{display:flex;align-items:center;gap:4px}
+.wrow .wcard{flex:1}
+.frow{display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.frow .friend{flex:1;margin-bottom:0}
+.req{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;border-color:var(--or)}
+/* profiel */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.stats2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.stats2 div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.stats2 b{display:block;font-family:var(--head);font-size:22px;line-height:1.1}
+.stats2 span{font-size:12px;color:var(--dim)}
+.chip:disabled{opacity:.7;cursor:default}
+/* voorspeller */
+.pin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pin label{font-size:13px;font-weight:600;color:var(--dim)}
+.pin .f{margin-top:4px}
+.pout{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+.pout .big2{font-family:var(--head);font-size:38px;font-weight:800;color:var(--or2);line-height:1}
+.pout .sub{font-size:14px;margin-top:4px}
+.ptab td,.ptab th{padding:6px 4px}
+.lvl{display:inline-block;background:var(--steel);color:#fff;font:700 14px/1 var(--head);letter-spacing:.3px;padding:5px 9px;border-radius:7px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="hrow">
   <h1>Road to <span>Burrows</span></h1>
-  <div class="hright"><div class="who" id="who"></div><button class="sharebtn" data-a="openShare" aria-label="App delen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Delen</button></div>
+  <div class="hright"><div class="who" id="who"></div><button class="pfbtn" id="pfbtn" data-a="goProfile" aria-label="Mijn profiel">?</button><button class="sharebtn" data-a="openShare" aria-label="App delen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Delen</button></div>
 </div></header>
 <main id="app"><div class="empty">Laden…</div></main>
 <nav class="tabs" id="tabs">
   <a href="#train" data-v="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Trainen</a>
   <a href="#progress" data-v="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>Voortgang</a>
+  <a href="#lib" data-v="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></svg>Oefeningen</a>
   <a href="#goals" data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Doelen</a>
   <a href="#friends" data-v="friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c2.8 0 4.9 1.8 5.5 4.9"/></svg>Vrienden</a>
 </nav>
@@ -205,7 +279,22 @@ const LIBRARY = {
   "Core": ["Plank Pull Through","Plank Drags","Around the Worlds","Goblet Marches","Overhead Marches","Side Plank Leg Lift","Roll Out"],
   "Abs": ["Cable Crunch","Leg Raises"]
 };
-const ALL_EX = [...new Set(Object.values(LIBRARY).flat())].sort((a,b)=>a.localeCompare(b));
+// Bibliotheek = vaste lijst + oude groepslijst (settings/library) + je eigen oefeningen (profiel),
+// min wat jij verwijderd hebt. Zo heeft iedereen zijn eigen lijstje.
+function lib(){
+  const p=me(), hid=new Set(p.libHidden||[]), hc=new Set(p.libHiddenCats||[]), out={};
+  const add=(k,v)=>{ out[k]=out[k]||[]; for(const n of v) if(!out[k].includes(n)) out[k].push(n); };
+  for(const [k,v] of Object.entries(LIBRARY)) add(k,v);
+  for(const [k,v] of Object.entries(S.lib?.cats||{})) add(k,v);
+  for(const [k,v] of Object.entries(p.libCats||{})) add(k,v);
+  for(const k of Object.keys(out)){ if(hc.has(k)) delete out[k]; else out[k]=out[k].filter(n=>!hid.has(n)); }
+  return out;
+}
+const inBase = n => Object.values(LIBRARY).flat().includes(n) || Object.values(S.lib?.cats||{}).flat().includes(n);
+const catInBase = c => !!LIBRARY[c] || !!(S.lib?.cats||{})[c];
+function allEx(){ return [...new Set(Object.values(lib()).flat())].sort((a,b)=>a.localeCompare(b)); }
+const isCustom = (cat,n) => !(LIBRARY[cat]||[]).includes(n);
+function catOf(n){ for(const [k,v] of Object.entries(lib())) if(v.includes(n)) return k; return null; }
 
 // ------------------------------------------------------------------ helpers
 const $ = id => document.getElementById(id);
@@ -225,6 +314,8 @@ function shareBlock(big){
     <div class="linkbox"><input class="f" id="shareUrl" readonly value="${APP_URL}" aria-label="Link naar de app"><button class="btn" data-a="copyLink">Kopieer</button></div>
   </div>`;
 }
+function shiftDate(ds, days){ const [y,m,d]=ds.split("-").map(Number); const t=new Date(y,m-1,d+days); return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); }
+function longDate(ds){ const [y,m,d]=ds.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("nl-NL",{weekday:"short",day:"numeric",month:"short"}); }
 const plural = (n,a,b) => n+" "+(n===1?a:b);
 const uidGen = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const initials = n => (n||"?").trim().split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
@@ -239,20 +330,86 @@ function rm8(sets){
   return { max8: ok.length ? ok[0] : null, max2x8: ok.length>=2 ? ok[1] : null };
 }
 
+// Meetschema's. N×R = hoogste gewicht waarmee je in één training minstens N sets van R+ reps deed
+// (de N-de zwaarste geldige set) - dezelfde logica als 1×8 / 2×8 uit het Excel.
+const SCHEMES = [
+  {id:"1x8", label:"1×8", n:1, r:8, g:"Spieropbouw"}, {id:"2x8", label:"2×8", n:2, r:8, g:"Spieropbouw"},
+  {id:"3x8", label:"3×8", n:3, r:8, g:"Spieropbouw"}, {id:"4x8", label:"4×8", n:4, r:8, g:"Spieropbouw"},
+  {id:"3x10", label:"3×10", n:3, r:10, g:"Spieropbouw"}, {id:"4x10", label:"4×10", n:4, r:10, g:"Spieropbouw"},
+  {id:"3x12", label:"3×12", n:3, r:12, g:"Spieropbouw"}, {id:"1x12", label:"1×12", n:1, r:12, g:"Spieropbouw"},
+  {id:"e1rm", label:"1RM (geschat)", kind:"e1rm", g:"Kracht"}, {id:"1x1", label:"1RM (echt getild)", n:1, r:1, g:"Kracht"},
+  {id:"1x3", label:"3RM (1×3)", n:1, r:3, g:"Kracht"}, {id:"1x5", label:"5RM (1×5)", n:1, r:5, g:"Kracht"},
+  {id:"3x5", label:"3×5", n:3, r:5, g:"Kracht"}, {id:"5x5", label:"5×5", n:5, r:5, g:"Kracht"}, {id:"5x3", label:"5×3", n:5, r:3, g:"Kracht"},
+  {id:"3x15", label:"3×15", n:3, r:15, g:"Uithouding"}, {id:"1x20", label:"1×20", n:1, r:20, g:"Uithouding"},
+  {id:"reps", label:"Meeste reps in één set", kind:"reps", g:"Uithouding"},
+  {id:"vol", label:"Volume per training (kg × reps)", kind:"vol", g:"Overig"}
+];
+const SCH = Object.fromEntries(SCHEMES.map(x=>[x.id,x]));
+// Hoe iemand traint (profiel): alleen deze schema's in voortgang, doelen, tips en PR's. De geschatte 1RM blijft altijd.
+const DEFAULT_SCH = ["2x8","1x8"];
+function schemesOf(uid){ const s=(S.profiles[uid||S.uid]?.schemes||[]).filter(id=>SCH[id]&&id!=="e1rm"); return s.length?s:DEFAULT_SCH; }
+const schLabel = id => SCH[id]?.label || id;
+const schUnit = id => SCH[id]?.kind==="reps" ? "reps" : "kg";
+function metric(sets, id){
+  const sc=SCH[id]||SCH["1x8"], v=(sets||[]).map(x=>({w:num(x.w), r:num(x.r)})).filter(x=>x.w!=null&&x.r!=null);
+  if(sc.kind==="reps"){ const m=Math.max(0,...v.map(x=>x.r)); return m||null; }
+  if(sc.kind==="vol"){ const t=v.reduce((a,x)=>a+Math.max(0,x.w)*x.r,0); return t?Math.round(t):null; }
+  if(sc.kind==="e1rm"){ const c=v.filter(x=>x.r>=1&&x.r<=12&&x.w>0).map(x=>e1(x.w,x.r)); return c.length?Math.round(Math.max(...c)*2)/2:null; }
+  const ok=v.filter(x=>x.r>=sc.r).map(x=>x.w).sort((a,b)=>b-a); return ok.length>=sc.n ? ok[sc.n-1] : null;
+}
+function bestOf(uid, ex, id, before){ let m=null; for(const h of history(uid,ex)){ if(before&&h.date>=before) continue; const v=metric(h.sets,id); if(v!=null&&(m==null||v>m)) m=v; } return m; }
+const fmtVal = (v,id) => v==null ? "–" : schUnit(id)==="reps" ? String(v) : kg(v);
+function schemeOptions(sel, stdLabel, ids){
+  const list = ids ? ids.map(id=>SCH[id]).filter(Boolean) : SCHEMES;
+  return (stdLabel?`<option value="std" ${sel==="std"?"selected":""}>${esc(stdLabel)}</option>`:"")+
+    list.map(x=>`<option value="${x.id}" ${x.id===sel?"selected":""}>${esc(x.label)}</option>`).join("");
+}
+// ------------------------------------------------------------------ voorspeller
+// 1RM-schatting = gemiddelde van Epley en Brzycki. Meerdere sets tellen als extra reps: 2×8 op 80 ≈ 1×9 op 80.
+function e1(w, r){ if(!(w>0) || !(r>=1)) return null; if(r===1) return w; const rr=Math.min(r,15); return (w*(1+rr/30) + w*36/(37-rr))/2; }
+function repsAt(one, w){ if(!(one>0) || !(w>0)) return null; if(w>=one) return w>one*1.005?0:1; return Math.max(0,(30*(one/w-1) + (37-36*w/one))/2); }
+function weightFor(one, r){ if(r<=1) return one; return (one/(1+r/30) + one*(37-r)/36)/2; }
+const round25 = w => Math.round(w/1.25)*1.25;
+function sessE1(sets){ const v=(sets||[]).map(s=>({w:num(s.w), r:num(s.r)})).filter(s=>s.w>0&&s.r>=1&&s.r<=20); let best=null;
+  for(const s of v){ const k=Math.min(4, v.filter(t=>t.w>=s.w&&t.r>=s.r).length); const val=e1(s.w, s.r+(k-1));
+    if(val!=null && (!best || val>best.v)) best={v:val, w:s.w, r:s.r, n:k}; }
+  return best; }
+function bestE1(uid, ex, from){ let b=null; for(const h of history(uid,ex)){ if(from && h.date<from) continue; const r=sessE1(h.sets); if(r && (!b || r.v>b.v)) b={...r, date:h.date}; } return b; }
+const dayNo = ds => { const [y,m,d]=ds.split("-").map(Number); return Date.UTC(y,m-1,d)/864e5; };
+const EXP = [["0","Korter dan 6 maanden",.012],["1","6 tot 12 maanden",.008],["2","1 tot 3 jaar",.005],["3","3 tot 5 jaar",.003],["4","Langer dan 5 jaar",.0015]];
+function growth(ex){
+  const p=me(), e=EXP.find(x=>x[0]===p.exp); let r=e?e[2]:.005;
+  const age=p.birthYear ? new Date().getFullYear()-p.birthYear : null; if(age>40) r*=.8; if(age>55) r*=.8;
+  const pts=history(S.uid,ex).filter(h=>h.date>=shiftDate(today(),-84)).map(h=>({t:dayNo(h.date), v:sessE1(h.sets)?.v})).filter(x=>x.v);
+  let trend=null;
+  if(pts.length>=3 && pts.at(-1).t-pts[0].t>=14){ const n=pts.length, mt=pts.reduce((a,x)=>a+x.t,0)/n, mv=pts.reduce((a,x)=>a+x.v,0)/n;
+    const sl=pts.reduce((a,x)=>a+(x.t-mt)*(x.v-mv),0)/(pts.reduce((a,x)=>a+(x.t-mt)**2,0)||1); trend=Math.max(-.01,Math.min(.025, sl*7/mv)); r=(r+trend)/2; }
+  return {r, trend, known:!!e}; }
+const STANDARDS = { "Bench Press":{m:[.5,.75,1,1.5,2],v:[.25,.5,.75,1,1.4]}, "Shoulder Press":{m:[.35,.55,.75,1,1.3],v:[.2,.35,.5,.7,.9]} };
+STANDARDS["Incline Bench Press"] = {m:STANDARDS["Bench Press"].m.map(x=>x*.85), v:STANDARDS["Bench Press"].v.map(x=>x*.85)};
+const LEVELS = ["Beginner","Novice","Gemiddeld","Gevorderd","Elite"];
+function level(uid, ex, one){ const p=S.profiles[uid]||{}, st=STANDARDS[ex]?.[p.sex]; if(!st || !(p.weight>0) || !one) return null;
+  const ratio=one/p.weight; let i=-1; st.forEach((t,k)=>{ if(ratio>=t) i=k; });
+  return {ratio, name:i<0?"Starter":LEVELS[i], next:i<4?{name:LEVELS[i+1], kg:st[i+1]*p.weight}:null}; }
+const goalText = g => g.type==="vol" ? `volume ${kg(num(g.target))} kg` : schUnit(g.type)==="reps" ? `${num(g.target)} reps in één set` : `${schLabel(g.type||"1x8")} op ${kg(num(g.target))} kg`;
+
 // ------------------------------------------------------------------ state
 const S = {
   db:null, user:null, uid:null, ready:false, err:null,
-  profiles:{}, templates:[], sessions:{}, goals:{}, comments:[], hero:{}, assets:null,
-  view:"train", sub:null, W:null, prog:{who:null, ex:null}, friend:null,
+  profiles:{}, templates:[], sessions:{}, goals:{}, comments:[], hero:{}, assets:null, lib:{cats:{}}, libOpen:{},
+  view:"train", sub:null, W:null, prog:{who:null, ex:null, metric:(()=>{ try{ return localStorage.getItem("rtb_metric")||"std"; }catch{ return "std"; } })()}, friend:null,
 };
 const subs = {};
 
 // gedetineerdennummer: vast per gebruiker, afgeleid van het id
 function inmateNo(uid){ let h=7; for(const c of String(uid)) h=(h*31+c.charCodeAt(0))>>>0; return String(10000+h%89999).padStart(5,"0"); }
-function prCount(uid){ let n=0; const exs=exercisesOf(uid); const m=new Date(); const from=m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0")+"-01";
-  for(const ex of exs){ let b8=null,b28=null; for(const h of history(uid,ex)){ const pr=(b8!=null&&h.max8!=null&&h.max8>b8)||(b28!=null&&h.max2x8!=null&&h.max2x8>b28)||(b28==null&&b8!=null&&h.max2x8!=null);
-      if(pr && h.date>=from) n++; if(h.max8!=null&&(b8==null||h.max8>b8)) b8=h.max8; if(h.max2x8!=null&&(b28==null||h.max2x8>b28)) b28=h.max2x8; } }
+// aantal keer (oefening × dag) dat iemand een PR zette op een van zijn eigen schema's, vanaf 'from'
+function prDays(uid, from){ let n=0; const ids=schemesOf(uid);
+  for(const ex of exercisesOf(uid)){ const b={}; for(const h of history(uid,ex)){ let pr=false;
+      for(const id of ids){ const v=metric(h.sets,id); if(v==null) continue; if(b[id]!=null && v>b[id]) pr=true; if(b[id]==null || v>b[id]) b[id]=v; }
+      if(pr && h.date>=from) n++; } }
   return n; }
+function volume(uid, from){ let t=0; for(const s of S.sessions[uid]||[]) if(s.date>=from) for(const e of s.exercises||[]) for(const x of e.sets||[]){ const w=num(x.w), r=num(x.r); if(w>0&&r>0) t+=w*r; } return Math.round(t); }
 function weekKey(ds){ const [y,m,d]=ds.split("-").map(Number); const t=new Date(y,m-1,d); const day=(t.getDay()+6)%7; t.setDate(t.getDate()-day); return t.getFullYear()+"-"+t.getMonth()+"-"+t.getDate(); }
 function streak(uid){ const wk=new Set((S.sessions[uid]||[]).map(s=>weekKey(s.date))); let n=0; const t=new Date();
   const key=d=>weekKey(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"));
@@ -264,12 +421,13 @@ function viewHero(){
   const hts=[["190",0],["180",120],["170",240]].map(([l,y])=>`<span class="ht" style="top:${y+4}px">${l}</span>`).join("");
   return `<section class="hero" aria-label="Motivatie">
     <div class="mug"><div class="mugph">${url?`<img src="${url}" alt="${esc(H.caption||"Foto")}">`:`${hts}${SIL}`}
-      ${S.assets?`<button class="chg" data-a="pickPhoto">${url?"Foto wijzigen":"+ Foto"}</button>`:""}</div>
+      </div>
       <div class="plate">${esc(nameOf(S.uid))}<small>Nr. ${inmateNo(S.uid)} · ${fmtDate(today())}</small></div>
+      ${S.assets?`<button class="chg2" data-a="pickPhoto">📷 ${url?"foto wijzigen":"foto toevoegen"}</button>`:""}
       <input type="file" id="photoIn" accept="image/jpeg,image/png,image/webp" hidden></div>
     <div class="hq">${H.quote?`<blockquote>${esc(H.quote)}<cite>— ${esc(H.by||"Lincoln Burrows")}</cite></blockquote>`:`<div class="empty-q">Nog geen quote. Zet hier de zin van Lincoln die jullie groep aanzet.</div>`}
       <button class="qedit" data-a="editQuote">${H.quote?"Quote wijzigen":"+ Quote toevoegen"}</button>
-      <div class="hstats"><div><b>${month}</b><span>trainingen deze maand</span></div><div><b>${streak(S.uid)}</b><span>weken op rij</span></div><div><b>${prCount(S.uid)}</b><span>PR's deze maand</span></div></div></div>
+      <div class="hstats"><div><b>${month}</b><span>trainingen deze maand</span></div><div><b>${streak(S.uid)}</b><span>weken op rij</span></div><div><b>${prDays(S.uid, today().slice(0,8)+"01")}</b><span>PR's deze maand</span></div></div></div>
   </section>`;
 }
 async function uploadPhoto(file){
@@ -287,6 +445,22 @@ async function uploadPhoto(file){
 }
 function sessionsOf(uid){ return (S.sessions[uid]||[]).slice().sort((a,b)=> a.date<b.date?1:a.date>b.date?-1:(b.createdAt||0)-(a.createdAt||0)); }
 function nameOf(uid){ const p=S.profiles[uid]; return (p && p.name) || "Iemand"; }
+const me = () => S.profiles[S.uid] || {};
+async function saveProfile(patch){ const p={...me(), ...patch}; if(await dbSet("profiles/"+S.uid, p)){ S.profiles[S.uid]=p; return true; } return false; }
+const byName = (a,b) => nameOf(a).localeCompare(nameOf(b));
+function friendIds(){ return [...new Set(me().friends||[])].filter(id=>id!==S.uid && S.profiles[id]?.name); }
+function crew(){ return [S.uid, ...friendIds()]; }
+function pendingIds(){ const p=me(), f=new Set(p.friends||[]), ig=new Set(p.ignored||[]);
+  return Object.keys(S.profiles).filter(id=>id!==S.uid && S.profiles[id]?.name && !f.has(id) && !ig.has(id)); }
+function ignoredIds(){ const f=new Set(me().friends||[]); return [...new Set(me().ignored||[])].filter(id=>S.profiles[id]?.name && !f.has(id) && id!==S.uid); }
+// workouts op je hoofdscherm: standaard (zonder eigenaar) die je niet verborgen hebt + je eigen
+function myTemplates(){ const hid=new Set(me().hiddenTpl||[]); return S.templates.filter(t=> t.owner ? t.owner===S.uid : !hid.has(t.id)); }
+// PR's op je eigen schema's ten opzichte van alles vóór 'before'
+function prList2(ex, sets, before){
+  const ids=schemesOf(S.uid), had=history(S.uid,ex).some(h=>!before||h.date<before), out=[];
+  if(!had) return ids.some(id=>metric(sets,id)!=null) ? ["Eerste keer gelogd"] : [];
+  for(const id of ids){ const now=metric(sets,id), b=bestOf(S.uid,ex,id,before); if(now!=null && (b==null || now>b)) out.push(`PR ${schLabel(id)}: ${fmtVal(now,id)} ${schUnit(id)}`); }
+  return out; }
 
 // historie per oefening: [{date, max8, max2x8, sets}]
 // PR alleen als er al eerdere sets met 8+ reps waren; anders "eerste keer"
@@ -316,8 +490,8 @@ function best(uid, ex, before){
     if(h.max2x8!=null && (b28==null||h.max2x8>b28)) b28=h.max2x8; }
   return {max8:b8, max2x8:b28};
 }
-function lastSets(uid, ex, excludeId){
-  for(const s of sessionsOf(uid)){ if(s.id===excludeId) continue;
+function lastSets(uid, ex, excludeId, before){
+  for(const s of sessionsOf(uid)){ if(s.id===excludeId || (before && s.date>=before)) continue;
     const e=(s.exercises||[]).find(e=>e.name===ex && (e.sets||[]).some(x=>num(x.w)!=null));
     if(e) return {date:s.date, sets:e.sets.filter(x=>num(x.w)!=null||num(x.r)!=null)}; }
   return null;
@@ -326,23 +500,28 @@ function exercisesOf(uid){ const set=new Set(); for(const s of S.sessions[uid]||
 
 // ------------------------------------------------------------------ routing
 function setView(v){ if(location.hash!=="#"+v) location.hash=v; else render(); }
-addEventListener("hashchange", ()=>{ const v=location.hash.slice(1); S.view = ["train","progress","goals","friends"].includes(v)?v:"train"; if(S.view!=="friends") stopFriend(); render(); window.scrollTo(0,0); });
+addEventListener("hashchange", ()=>{ const v=location.hash.slice(1); S.view = ["train","progress","lib","goals","friends","profile"].includes(v)?v:"train"; if(S.view!=="friends") stopFriend(); if(S.view!=="profile") S.pfSch=null; render(); window.scrollTo(0,0); });
 
 // ------------------------------------------------------------------ render
 function render(){
   document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on", a.dataset.v===S.view));
   const seenTs = S.profiles[S.uid]?.seen || 0;
-  const unread = S.comments.filter(c=>c.to===S.uid && c.ts>seenTs).length;
+  const unread = S.comments.filter(c=>c.to===S.uid && c.ts>seenTs).length + (S.ready ? pendingIds().length : 0);
   const fa=document.querySelector('#tabs a[data-v=friends]'); fa.querySelector(".dot")?.remove();
   if(unread) fa.insertAdjacentHTML("beforeend", `<span class="dot">${unread}</span>`);
   const app=$("app");
   if(S.err){ app.innerHTML=`<div class="card empty">${esc(S.err)}</div>`; return; }
   if(!S.ready){ app.innerHTML=`<div class="empty">Verbinden met de gedeelde database…</div>`; return; }
   if(!S.profiles[S.uid]?.name){ app.innerHTML = viewOnboard(); return; }
+  // bestaande gebruikers: iedereen die er al was wordt meteen vriend; wie later instapt moet je accepteren
+  if(!Array.isArray(me().friends) && !S.mig){ S.mig=true; saveProfile({friends:Object.keys(S.profiles).filter(id=>id!==S.uid && S.profiles[id].name), ignored:me().ignored||[]}).then(render); }
+  const pb=$("pfbtn"); pb.textContent=initials(nameOf(S.uid)); pb.classList.toggle("on", S.view==="profile");
   $("who").innerHTML = `<b>${esc(nameOf(S.uid))} <span class="inmate">#${inmateNo(S.uid)}</span></b>${plural(sessionsOf(S.uid).length,"training","trainingen")}`;
   if(S.view==="train") app.innerHTML = S.W ? viewWorkout() : viewTrain();
   else if(S.view==="progress") { app.innerHTML = viewProgress(); drawChart(); }
   else if(S.view==="goals") app.innerHTML = viewGoals();
+  else if(S.view==="lib") app.innerHTML = viewLib();
+  else if(S.view==="profile") app.innerHTML = viewProfile();
   else if(S.view==="friends") { app.innerHTML = S.friend ? viewFriend() : viewFriends(); if(S.friend) drawChart(); }
 }
 
@@ -360,62 +539,88 @@ function viewTrain(){
   let h = viewHero();
   if(draft) h += `<div class="card" style="border-color:var(--or)"><b>Training bezig: ${esc(draft.name)}</b><div class="muted">Gestart ${fmtDate(draft.date)}</div>
     <div class="row" style="margin-top:10px"><button class="btn pri grow" data-a="resume">Verder</button><button class="btn" data-a="discard">Weggooien</button></div></div>`;
+  const tpls = myTemplates(), nHid = S.templates.filter(t=>!t.owner && (me().hiddenTpl||[]).includes(t.id)).length;
   h += `<h2 class="sec">Kies je workout</h2>`;
-  if(!S.templates.length) h += `<div class="card empty">Nog geen workouts. Maak er hieronder een.</div>`;
-  h += `<div class="wlist">` + S.templates.map((t,i)=>{
+  if(!tpls.length) h += `<div class="card empty">Nog geen workouts. Maak er hieronder een of kopieer er een van een vriend.</div>`;
+  h += `<div class="wlist">` + tpls.map((t,i)=>{
     const last = mine.find(s=>s.templateId===t.id);
-    return `<button class="wcard" data-a="start" data-id="${esc(t.id)}"><span class="num">${i+1}</span>
+    return `<div class="wrow"><button class="wcard" data-a="start" data-id="${esc(t.id)}"><span class="num">${i+1}</span>
       <span><h3>${esc(t.name)}</h3><div class="ex">${esc(t.exercises.map(e=>e.name).join(" · "))}</div>
-      <div class="ex">${last?"Laatst: "+fmtDate(last.date):"Nog niet gedaan"}</div></span><span class="go">›</span></button>`;
+      <div class="ex">${t.owner?'<i class="tag" style="margin:0 4px 0 0">eigen</i>':""}${last?"Laatst: "+fmtDate(last.date):"Nog niet gedaan"}</div></span><span class="go">›</span></button>
+      <button class="xbtn" data-a="delTpl" data-id="${esc(t.id)}" aria-label="Workout ${esc(t.name)} verwijderen">🗑</button></div>`;
   }).join("") + `</div>`;
-  h += `<div class="row" style="margin-top:12px"><button class="btn sm" data-a="newTpl">+ Nieuwe workout</button>${S.templates.length?`<button class="btn sm ghost" data-a="editTpl">Workout aanpassen</button>`:""}</div>`;
+  if(tpls.length) h += `<button class="btn wide pastbtn" data-a="pastOpen">＋ Eerdere training toevoegen <span class="muted">vergeten te loggen?</span></button>`;
+  h += `<div class="row" style="margin-top:12px"><button class="btn sm" data-a="newTpl">+ Nieuwe workout</button>${tpls.length?`<button class="btn sm ghost" data-a="editTpl">Workout aanpassen</button>`:""}${nHid?`<button class="btn sm ghost" data-a="restoreTpl">Standaardworkouts terugzetten (${nHid})</button>`:""}</div>
+    <p class="muted" style="font-size:12px;margin:6px 2px 0">Workouts van vrienden kun je bekijken en kopiëren op hun pagina bij Vrienden.</p>`;
+  h += viewBoard();
   h += `<h2 class="sec">Jouw trainingen</h2>`;
   h += mine.length ? `<div class="card">${mine.slice(0,15).map(s=>sessRow(s,true)).join("")}</div>` : `<div class="card empty">Nog niets gelogd.</div>`;
   return h;
 }
+// ---------- leaderboard (jij + je vrienden)
+function viewBoard(){
+  const ids=crew(), from=shiftDate(today(),-27);
+  const rows=ids.map(id=>{ const p=S.profiles[id]||{}, be=bestE1(id,"Bench Press");
+    return { id, n:new Set((S.sessions[id]||[]).filter(s=>s.date>=from).map(s=>s.date)).size, vol:volume(id,from), pr:prDays(id,from),
+      rel: p.weight>0 && be ? be.v/p.weight : null, streak:streak(id) }; });
+  const medal=["🥇","🥈","🥉"];
+  const cat=(title, sub, key, fmt, none)=>{
+    const ranked=rows.filter(r=>r[key]!=null && r[key]>0).sort((a,b)=>b[key]-a[key]);
+    const line=(r,i,gap)=>`<div class="lbr${r.id===S.uid?" me":""}${gap?" gap":""}"><span class="md">${i<3?medal[i]:i+1}</span><span class="nm">${esc(r.id===S.uid?"Jij":nameOf(r.id))}</span><b>${fmt(r[key])}</b></div>`;
+    let body=ranked.slice(0,3).map((r,i)=>line(r,i)).join("");
+    const mi=ranked.findIndex(r=>r.id===S.uid); if(mi>=3) body+=line(ranked[mi],mi,true);
+    return `<div class="lbc"><h4>${title}</h4><div class="lbs">${sub}</div>${body||`<div class="lbnone">${none}</div>`}</div>`; };
+  const nl = v => Math.round(v).toLocaleString("nl-NL");
+  return `<h2 class="sec">Leaderboard</h2>
+    <div class="lb">
+      ${cat("🏋️ Vaakst getraind","Trainingsdagen, laatste 4 weken","n",v=>v+"×","Nog niemand getraind")}
+      ${cat("⚖️ Meeste kilo's","Gewicht × reps opgeteld, 4 weken","vol",v=>v>=10000?kg(Math.round(v/100)/10)+" t":nl(v)+" kg","Nog niets getild")}
+      ${cat("🔥 Meeste PR's","Records op je eigen schema's, 4 weken","pr",v=>v,"Nog geen PR's")}
+      ${cat("💪 Sterkst per kilo","Geschatte bench-1RM ÷ lichaamsgewicht","rel",v=>kg(Math.round(v*100)/100)+"×","Vul je gewicht in bij je profiel")}
+    </div>
+    ${ids.length<2?`<p class="muted" style="font-size:13px;margin:8px 2px 0">Voeg vrienden toe om tegen elkaar te strijden.</p>`:""}`;
+}
 function sessRow(s, own){
   const ex = (s.exercises||[]).filter(e=>(e.sets||[]).some(x=>num(x.w)!=null&&num(x.r)!=null));
   return `<div class="sess"><div class="row"><h4 class="grow">${esc(s.templateName||"Training")} · ${fmtDate(s.date)}</h4>
-    ${own?`<button class="btn sm ghost" data-a="editSess" data-id="${esc(s.id)}">Bewerk</button>`:""}</div>
+    ${own?`<button class="btn sm ghost" data-a="editSess" data-id="${esc(s.id)}">Bewerk</button><button class="xbtn" data-a="delSessRow" data-id="${esc(s.id)}" aria-label="Training van ${esc(fmtDate(s.date))} verwijderen">🗑</button>`:""}</div>
     <div class="sx">${ex.map(e=>`${esc(e.name)} ${e.sets.filter(x=>num(x.w)!=null).map(x=>esc(kg(num(x.w)))+"×"+esc(num(x.r)??"–")).join(", ")}`).join(" · ")||"geen sets"}</div>
     ${s.note?`<div class="sx">“${esc(s.note)}”</div>`:""}</div>`;
 }
 
 // ---------- workout invullen (1 oefening per scherm)
-function startWorkout(t){
-  S.W = { id:uidGen(), templateId:t.id, name:t.name, date:today(), idx:0, note:"", editing:false,
+const cutoff = W => (W.editing||W.past) ? W.date : null;
+function startWorkout(t, date){
+  const past = !!date && date < today();
+  S.W = { id:uidGen(), templateId:t.id, name:t.name, date:past?date:today(), past, idx:0, note:"", editing:false,
     ex: t.exercises.map(e=>({ name: e.slot ? "" : e.name, slot: e.slot||null, sets:[{w:"",r:""},{w:"",r:""}] })) };
   saveDraft(); render(); window.scrollTo(0,0);
 }
 function viewWorkout(){
   const W=S.W, e=W.ex[W.idx], n=W.ex.length;
   const dots = W.ex.map((x,i)=>`<button aria-label="Oefening ${i+1}" class="${i===W.idx?"cur":x.sets.some(s=>num(s.w)!=null&&num(s.r)!=null)?"done":""}" data-a="goto" data-i="${i}"></button>`).join("");
-  let h = `<div class="wo-top"><button class="btn sm ghost" data-a="woClose">✕ Sluiten</button><div class="dots">${dots}</div></div>
+  let h = `<div class="wo-top"><button class="btn sm ghost" data-a="woClose">✕ Sluiten</button>${W.editing?`<button class="btn sm ghost danger" data-a="delSess">🗑 Training</button>`:""}<div class="dots">${dots}</div></div>
     <div class="card">
+    ${W.past&&!W.editing?`<div class="pastbadge">Training van ${esc(longDate(W.date))}</div>`:""}
     <div class="muted">${esc(W.name)} · oefening ${W.idx+1} van ${n}</div>`;
   if(e.slot && !e.name){
-    const opts = (LIBRARY[e.slot]||ALL_EX);
+    const opts = (lib()[e.slot]||allEx());
     h += `<h2 class="exname">${esc(e.slot)}</h2><p class="muted">Kies welke oefening je doet.</p>
       <div class="slotpick"><select class="f" id="slotSel"><option value="">Kies een oefening…</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}<option value="__other">Andere oefening…</option></select></div>
-      <div class="wo-nav"><button class="btn" data-a="prev" ${W.idx?"":"disabled"}>‹ Vorige</button><button class="btn" data-a="next">Overslaan ›</button></div></div>`;
+      <div class="wo-nav"><button class="btn" data-a="prev" ${W.idx?"":"disabled"}>‹ Vorige</button><button class="btn" data-a="next">Overslaan ›</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm ghost danger" data-a="exDel">🗑 Deze oefening uit de training halen</button></div></div>`;
     return h;
   }
-  const last = lastSets(S.uid, e.name, W.editing?W.id:null);
-  const b = best(S.uid, e.name, W.editing?W.date:null);
-  const nowR = rm8(e.sets);
+  const last = lastSets(S.uid, e.name, W.editing?W.id:null, cutoff(W));
+  const sc = schemesOf(S.uid), c1 = sc[0], c2 = sc[1]||"e1rm";
   h += `<h2 class="exname">${esc(e.name)}</h2>${e.slot?`<button class="btn sm ghost" data-a="reslot" style="padding:0">wissel oefening</button>`:""}
     <div class="exmeta">
       <div><b>${last?last.sets.map(s=>esc(kg(num(s.w)))+"×"+esc(num(s.r)??"–")).join(" "):"–"}</b><span>vorige keer${last?" · "+fmtDate(last.date):""}</span></div>
-      <div><b>${kg(b.max8)}</b><span>beste 8 reps</span></div>
-      <div><b>${kg(b.max2x8)}</b><span>beste 2×8</span></div></div>`;
-  // advies volgens de 2x8-logica
-  let tip = "";
-  if(last){ const lr = rm8(last.sets);
-    if(lr.max2x8!=null) tip = `Vorige keer haalde je <b>2×8 op ${kg(lr.max2x8)} kg</b>. Probeer <b>${kg(lr.max2x8+2.5)} kg</b>.`;
-    else if(lr.max8!=null) tip = `Vorige keer 1×8 op ${kg(lr.max8)} kg. Haal <b>2×8 op ${kg(lr.max8)} kg</b> voor je zwaarder gaat.`;
-    else tip = `Vorige keer nog geen 8 reps. Blijf op dit gewicht tot je <b>8 reps</b> haalt.`; }
+      <div><b>${fmtVal(bestOf(S.uid,e.name,c1,cutoff(W)),c1)}</b><span>beste ${esc(schLabel(c1))}</span></div>
+      <div><b>${fmtVal(bestOf(S.uid,e.name,c2,cutoff(W)),c2)}</b><span>beste ${esc(schLabel(c2))}</span></div></div>`;
+  let tip = last ? tipFor(last.sets) : "";
   const goal = (S.goals[S.uid]||[]).find(g=>g.exercise===e.name && !reached(S.uid,g));
-  if(goal) tip += `${tip?"<br>":""}Doel: <b>${goal.type==="2x8"?"2×8":"1×8"} op ${kg(goal.target)} kg</b>${goal.deadline?" vóór "+fmtDate(goal.deadline):""}.`;
+  if(goal) tip += `${tip?"<br>":""}Doel: <b>${esc(goalText(goal))}</b>${goal.deadline?" vóór "+fmtDate(goal.deadline):""}.`;
   if(tip) h += `<div class="tip">${tip}</div>`;
   h += `<div class="sethead"><span>set</span><span>gewicht (kg)</span><span>reps</span></div>`;
   h += e.sets.map((s,i)=>{
@@ -430,27 +635,35 @@ function viewWorkout(){
         <input id="r${W.idx}_${i}" inputmode="numeric" enterkeyhint="next" data-i="${i}" data-k="r" value="${esc(s.r)}" placeholder="${pr!=null?esc(pr):"reps"}" aria-label="Reps set ${i+1}">
         <button data-a="bump" data-i="${i}" data-k="r" data-d="1" aria-label="1 rep meer">+</button></div></div>`;
   }).join("");
-  const prs = [];
-  prs.push(...prList(b, nowR));
+  const prs = prList2(e.name, e.sets, cutoff(W));
   h += `<div id="prs">${prs.map(p=>`<span class="pr">${esc(p)}</span>`).join("")}</div>
     <div class="row" style="margin:6px 0 14px"><button class="btn sm" data-a="addSet">+ Set</button>${e.sets.length>1?`<button class="btn sm ghost" data-a="delSet">− Set</button>`:""}
     ${last?`<button class="btn sm ghost" data-a="copyLast">Zelfde als vorige keer</button>`:""}<span class="muted" style="font-size:12px">Min-gewicht = met assistentie (bv. −7 bij pull ups)</span></div>
     <div class="wo-nav"><button class="btn" data-a="prev" ${W.idx?"":"disabled"}>‹ Vorige</button>
     ${W.idx<n-1?`<button class="btn pri" data-a="next">Volgende ›</button>`:`<button class="btn blk" data-a="finish">Afronden ✓</button>`}</div></div>
-    <div class="row"><button class="btn sm ghost" data-a="addEx">+ Oefening toevoegen</button>${W.idx<n-1?`<button class="btn sm ghost" data-a="finish">Training afronden</button>`:""}</div>`;
+    <div class="row"><button class="btn sm ghost" data-a="addEx">+ Oefening toevoegen</button><button class="btn sm ghost danger" data-a="exDel">🗑 Deze oefening</button>${W.idx<n-1?`<button class="btn sm ghost" data-a="finish">Training afronden</button>`:""}</div>`;
   return h;
 }
+// advies volgens je hoofdschema (eerste keuze in je profiel), met een voorspelling voor het volgende gewicht
+function tipFor(sets){
+  const p=schemesOf(S.uid)[0], x=SCH[p], lv=metric(sets,p);
+  if(x.kind==="reps") return lv!=null ? `Vorige keer max <b>${lv} reps</b> in één set. Ga voor <b>${lv+1}</b>.` : "";
+  if(x.kind==="vol") return lv!=null ? `Vorige keer <b>${kg(lv)} kg</b> volume. Probeer daar overheen te gaan.` : "";
+  if(lv!=null){ const nx=lv+2.5, b=sessE1(sets), r1=b?Math.floor(repsAt(b.v,nx)+.3):null;
+    return `Vorige keer haalde je <b>${esc(x.label)} op ${kg(lv)} kg</b>. Probeer <b>${kg(nx)} kg</b>.`+(r1>0?` Voorspelling: ±${r1} reps in je eerste set.`:""); }
+  const one=(sets||[]).filter(s=>num(s.w)!=null&&num(s.r)>=x.r).map(s=>num(s.w)).sort((a,b)=>b-a)[0];
+  if(one!=null && x.n>1) return `Vorige keer 1×${x.r} op ${kg(one)} kg. Haal <b>${esc(x.label)} op ${kg(one)} kg</b> voor je zwaarder gaat.`;
+  return `Vorige keer nog geen ${x.r} reps. Blijf op dit gewicht tot je <b>${x.r} reps</b> haalt.`;
+}
 function viewFinish(){
-  const W=S.W;
+  const W=S.W, sc=schemesOf(S.uid), c1=sc[0], c2=sc[1]||"e1rm";
   const lines = W.ex.filter(e=>e.name && e.sets.some(s=>num(s.w)!=null&&num(s.r)!=null)).map(e=>{
-    const r=rm8(e.sets), b=best(S.uid,e.name,W.editing?W.date:null);
-    const hasHist = history(S.uid,e.name).some(h=>!W.editing||h.date<W.date);
-    const pr = hasHist && prList(b, r).some(x=>x.startsWith("PR"));
-    return `<tr><td>${esc(e.name)}${pr?' <span class="pr">PR</span>':""}</td><td>${kg(r.max8)}</td><td>${kg(r.max2x8)}</td></tr>`;
+    const pr = prList2(e.name, e.sets, cutoff(W)).some(x=>x.startsWith("PR"));
+    return `<tr><td>${esc(e.name)}${pr?' <span class="pr">PR</span>':""}</td><td>${fmtVal(metric(e.sets,c1),c1)}</td><td>${fmtVal(metric(e.sets,c2),c2)}</td></tr>`;
   }).join("");
   return `<div class="card"><h2 style="font-size:30px">Training afronden</h2>
     <label class="l" for="wdate">Datum</label><input class="f" type="date" id="wdate" value="${esc(W.date)}">
-    <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Oefening</th><th>8 reps</th><th>2×8</th></tr></thead><tbody>${lines||'<tr><td colspan="3" class="muted">Nog geen sets ingevuld</td></tr>'}</tbody></table></div>
+    <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Oefening</th><th>${esc(schLabel(c1))}</th><th>${esc(schLabel(c2))}</th></tr></thead><tbody>${lines||'<tr><td colspan="3" class="muted">Nog geen sets ingevuld</td></tr>'}</tbody></table></div>
     <label class="l" for="wnote">Notitie (zien je vrienden ook)</label><textarea class="f" id="wnote" maxlength="300">${esc(W.note)}</textarea>
     <div class="row" style="margin-top:14px"><button class="btn grow" data-a="backToEx">‹ Terug</button><button class="btn pri grow" data-a="save" ${lines?"":"disabled"}>Opslaan</button></div>
     ${W.editing?`<button class="btn wide ghost" style="margin-top:8px;color:var(--bad)" data-a="delSess">Training verwijderen</button>`:""}</div>`;
@@ -461,42 +674,103 @@ function progressBlock(uid, sel){
   const exs = exercisesOf(uid);
   if(!exs.length) return `<div class="card empty">${uid===S.uid?"Log een training om je voortgang te zien.":"Nog geen trainingen gelogd."}</div>`;
   const ex = exs.includes(sel)?sel:exs[0];
-  S.chartData = history(uid, ex); S.chartEx = ex;
-  const h = S.chartData, b = best(uid, ex), first = h[0], lastH = h[h.length-1];
-  const d8 = first && lastH && first.max8!=null && lastH.max8!=null ? lastH.max8-first.max8 : null;
+  S.chartData = history(uid, ex); S.chartEx = ex; S.chartUid = uid;
+  const mine = schemesOf(uid), allowed = [...mine, "e1rm"], hasStd = mine.length>1;
+  let m = S.prog.metric; if(m==="std" ? !hasStd : !allowed.includes(m)) m = hasStd ? "std" : mine[0];
+  const ids = m==="std" ? mine.slice(0,3) : [m];
+  const h = S.chartData.map(r=>{ const o={...r}; for(const id of ids) o[id]=metric(r.sets,id); return o; });
+  S.chartData = h;
+  const COLS = ["var(--or)","var(--ink)","var(--ok)"];
+  S.chartSeries = ids.map((id,i)=>({key:id, col:COLS[i], label:schLabel(id)}));
+  const allGoals = (S.goals[uid]||[]).filter(g=>g.exercise===ex && num(g.target)!=null);
+  S.chartGoals = allGoals.filter(g=>ids.includes(g.type||"1x8"));
+  const hidden = allGoals.filter(g=>!ids.includes(g.type||"1x8"));
+  const first=h.find(r=>r[ids[0]]!=null), lastH=[...h].reverse().find(r=>r[ids[0]]!=null);
+  const d = first&&lastH ? lastH[ids[0]]-first[ids[0]] : null;
+  const kpis = m==="std"
+    ? ids.slice(0,2).map(id=>`<div><b>${fmtVal(bestOf(uid,ex,id),id)}</b><span>beste ${esc(schLabel(id))} (${schUnit(id)})</span></div>`).join("")+`<div><b>${d==null?"–":(d>0?"+":"")+fmtVal(d,ids[0])}</b><span>${esc(schLabel(ids[0]))} sinds start</span></div>`
+    : `<div><b>${fmtVal(bestOf(uid,ex,m),m)}</b><span>beste ${esc(schLabel(m))} (${schUnit(m)})</span></div><div><b>${fmtVal(lastH?.[m],m)}</b><span>laatste keer</span></div><div><b>${d==null?"–":(d>0?"+":"")+fmtVal(d,m)}</b><span>sinds start</span></div>`;
   return `<select class="f" id="exSel" data-uid="${esc(uid)}" aria-label="Oefening">${exs.map(x=>`<option ${x===ex?"selected":""}>${esc(x)}</option>`).join("")}</select>
-    <div class="kpis" style="margin:12px 0">
-      <div><b>${kg(b.max8)}</b><span>beste 8 reps (kg)</span></div>
-      <div><b>${kg(b.max2x8)}</b><span>beste 2×8 (kg)</span></div>
-      <div><b>${d8==null?"–":(d8>0?"+":"")+kg(d8)}</b><span>8 reps sinds start</span></div></div>
+    <div class="mrow"><label for="mSel">Meting</label><select class="f" id="mSel">${schemeOptions(m, hasStd?"Mijn schema's ("+mine.slice(0,3).map(schLabel).join(" + ")+")":null, allowed)}</select></div>
+    <div class="kpis" style="margin:12px 0">${kpis}</div>
     <div class="card"><svg class="chart" id="chart" role="img" aria-label="Voortgang ${esc(ex)}"></svg>
-    <div class="legend"><span><i style="background:var(--or)"></i>Max. 8 reps</span><span><i style="background:var(--ink)"></i>Max. 2×8 reps</span></div></div>
-    <div class="card scroll"><table><thead><tr><th>Datum</th><th>Sets</th><th>8 reps</th><th>2×8</th></tr></thead><tbody>
-    ${h.slice().reverse().map(r=>`<tr><td>${fmtDate(r.date)}</td><td style="font-size:13px">${r.sets.map(s=>esc(kg(num(s.w)))+"×"+esc(num(s.r))).join(", ")}</td><td>${kg(r.max8)}</td><td>${kg(r.max2x8)}</td></tr>`).join("")}
-    </tbody></table><p class="muted" style="font-size:12px;margin:8px 0 0">8 reps: zwaarste set met minimaal 8 reps. 2×8: hoogste gewicht waarmee je in minstens twee sets 8 reps haalde.</p></div>`;
+    <div class="legend">${S.chartSeries.slice().reverse().map(x=>`<span><i style="background:${x.col}"></i>${esc(x.label)}</span>`).join("")}${S.chartGoals.length?`<span><i class="dash"></i>Doel</span>`:""}</div>
+    ${hidden.map(g=>`<button class="chip" style="margin-top:8px" data-a="showMetric" data-m="${esc(g.type)}">Toon doel ${esc(goalText(g))}</button>`).join(" ")}
+    ${!allGoals.length&&uid===S.uid?`<button class="btn sm ghost" style="margin-top:6px;padding-left:0" data-a="goalFor" data-n="${esc(ex)}" data-m="${esc(m==="std"?ids[0]:m)}">+ Doel voor ${esc(ex)}</button>`:""}</div>
+    <div class="card scroll"><table><thead><tr><th>Datum</th><th>Sets</th>${ids.map(id=>`<th>${esc(schLabel(id))}</th>`).join("")}</tr></thead><tbody>
+    ${h.slice().reverse().map(r=>`<tr><td>${fmtDate(r.date)}</td><td style="font-size:13px">${r.sets.map(s=>esc(kg(num(s.w)))+"×"+esc(num(s.r))).join(", ")}</td>${ids.map(id=>`<td>${fmtVal(r[id],id)}</td>`).join("")}</tr>`).join("")}
+    </tbody></table><p class="muted" style="font-size:12px;margin:8px 0 0">${ids.map(id=>`<b>${esc(schLabel(id))}</b>: ${esc(schHelp(id))}`).join(" ")}${uid===S.uid?` <a href="#profile">Andere schema's kiezen</a>`:""}</p></div>
+    ${uid===S.uid?predictorBlock(ex):""}`;
 }
 function viewProgress(){
   const who = S.prog.who && S.profiles[S.prog.who] ? S.prog.who : S.uid;
-  const people = Object.keys(S.profiles).filter(id=>S.profiles[id].name);
+  const people = crew();
   return `<h2 class="sec">Voortgang per oefening</h2>
     ${people.length>1?`<select class="f" id="whoSel" style="margin-bottom:10px" aria-label="Van wie">${people.map(id=>`<option value="${esc(id)}" ${id===who?"selected":""}>${esc(id===S.uid?"Ik ("+nameOf(id)+")":nameOf(id))}</option>`).join("")}</select>`:""}
     ${progressBlock(who, S.prog.ex)}`;
+}
+// ---------- voorspeller
+function predictorBlock(ex){
+  const base = bestE1(S.uid, ex, shiftDate(today(),-56)) || bestE1(S.uid, ex);
+  if(!base) return "";
+  const tgt = Math.max(base.w+2.5, Math.round(base.w*1.06/2.5)*2.5);
+  return `<h2 class="sec">Voorspeller</h2><div class="card">
+    <p class="muted" style="margin:0 0 10px">Op basis van je beste set van de laatste 8 weken: <b>${base.n}×${base.r} op ${esc(kg(base.w))} kg</b> (${esc(fmtDate(base.date))}). Pas de getallen gerust aan.</p>
+    <div class="pin"><label>Gewicht (kg)<input class="f" id="pW" inputmode="decimal" value="${esc(kg(base.w))}"></label>
+      <label>Reps<input class="f" id="pR" inputmode="numeric" value="${base.r}"></label>
+      <label>Sets<input class="f" id="pN" inputmode="numeric" value="${base.n}"></label></div>
+    <label class="l" for="pT">Hoe vaak lukt…</label><input class="f" id="pT" inputmode="decimal" value="${esc(kg(tgt))}" data-ex="${esc(ex)}">
+    <div id="pOut">${predOut(ex,{w:base.w,r:base.r,n:base.n,t:tgt})}</div></div>`;
+}
+function predOut(ex, v){
+  v = v || {w:num($("pW").value), r:num($("pR").value), n:num($("pN").value), t:num($("pT").value)};
+  const w=v.w, r=v.r, n=Math.max(1,Math.min(10,v.n||1)), t=v.t;
+  if(!(w>0) || !(r>=1) || !(t>0)) return `<div class="pout muted">Vul gewicht, reps en het doelgewicht in.</div>`;
+  if(r+n-1>20) return `<div class="pout muted">Boven de 20 reps is een voorspelling niet betrouwbaar.</div>`;
+  const one=e1(w, r+n-1), r1=repsAt(one,t), k=Math.floor(r1+.3);
+  const multi=[2,3,4].map(s=>[s,k-(s-1)]).filter(x=>x[1]>=1).map(([s,x])=>`${s}×${x}`).join(" · ");
+  const sc=schemesOf(S.uid).filter(id=>SCH[id].n), g=growth(ex), lv=level(S.uid, ex, one);
+  const row=(l,v)=>`<tr><td>${l}</td><td><b>${esc(kg(round25(v)))} kg</b></td></tr>`;
+  return `<div class="pout">
+      <div class="muted" style="font-size:13px">Op ${esc(kg(t))} kg haal je naar schatting</div>
+      <div class="big2">${k<1?"0 reps":k===1?"1 rep":k+" reps"}</div>
+      <div class="sub">${k<1?"Dat is zwaarder dan je geschatte 1RM.":multi?"in één set. Over meerdere sets: "+multi+" (per set).":"in één set."}</div></div>
+    <div class="scroll" style="margin-top:10px"><table class="ptab"><tbody>
+      ${row("Geschatte 1RM", one)}
+      ${sc.map(id=>row(esc(schLabel(id)), weightFor(one, SCH[id].r+SCH[id].n-1))).join("")}
+      ${[3,5,10,12].filter(x=>!sc.some(id=>SCH[id].n===1&&SCH[id].r===x)).map(x=>row("1×"+x, weightFor(one,x))).join("")}
+    </tbody></table></div>
+    ${lv?`<p style="margin:12px 0 0"><span class="lvl">${esc(lv.name)}</span> ${esc(kg(Math.round(lv.ratio*100)/100))}× je lichaamsgewicht${lv.next?`. ${esc(lv.next.name)} vanaf ±${esc(kg(round25(lv.next.kg)))} kg 1RM.`:"."}</p>`:""}
+    <p style="margin:12px 0 0"><b>Over 4 weken</b> ±${esc(kg(round25(one*(1+g.r*4))))} kg 1RM · <b>over 12 weken</b> ±${esc(kg(round25(one*(1+g.r*12))))} kg</p>
+    <p class="muted" style="font-size:12px;margin:4px 0 0">${g.trend!=null?`Je eigen trend (${g.trend>=0?"+":""}${kg(Math.round(g.trend*1000)/10)}% per week) gemixt met wat normaal is voor je ervaring.`:"Op basis van wat normaal is voor je ervaring."}${g.known?"":` <a href="#profile">Vul je ervaring in</a> voor een betere voorspelling.`}${!lv&&STANDARDS[ex]&&!(me().weight>0&&me().sex)?` Vul gewicht en geslacht in je <a href="#profile">profiel</a> in om je niveau te zien.`:""} Meerdere sets tellen als extra reps: 2×8 ≈ 1×9. Schatting, geen garantie.</p>`;
 }
 function drawChart(){
   const svg=$("chart"); if(!svg) return;
   const draw=()=>{
     const data=S.chartData||[], W=svg.clientWidth||320, H=230, p={l:40,r:12,t:14,b:28};
-    const pts = data.flatMap(d=>[d.max8,d.max2x8]).filter(v=>v!=null);
-    if(!pts.length){ svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">Nog geen set met 8+ reps</text>`; return; }
-    let mn=Math.min(...pts), mx=Math.max(...pts); if(mn===mx){mn-=2.5;mx+=2.5;} const pad=(mx-mn)*.12; mn-=pad; mx+=pad;
-    const t0=new Date(data[0].date).getTime(), t1=new Date(data.at(-1).date).getTime();
-    const X=d=> data.length<2 ? (p.l+W-p.r)/2 : p.l+(new Date(d).getTime()-t0)/(t1-t0||1)*(W-p.l-p.r);
+    const goals=S.chartGoals||[];
+    const series=S.chartSeries||[{key:"2x8",col:"var(--ink)"},{key:"1x8",col:"var(--or)"}];
+    const pts = data.flatMap(d=>series.map(x=>d[x.key])).filter(v=>v!=null);
+    if(!pts.length && !goals.length){ svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">Nog geen sets die hiervoor tellen</text>`; return; }
+    const allv=[...pts, ...goals.map(g=>num(g.target))];
+    let mn=Math.min(...allv), mx=Math.max(...allv); if(mn===mx){mn-=2.5;mx+=2.5;} const pad=(mx-mn)*.12; mn-=pad; mx+=pad;
+    const dates=[...data.map(d=>d.date), ...goals.map(g=>g.deadline).filter(Boolean)].sort();
+    const t0=new Date(dates[0]).getTime(), t1=new Date(dates.at(-1)).getTime();
+    const X=d=> t1===t0 ? (p.l+W-p.r)/2 : p.l+(new Date(d).getTime()-t0)/(t1-t0)*(W-p.l-p.r);
     const Y=v=> p.t+(1-(v-mn)/(mx-mn))*(H-p.t-p.b);
     let g="";
     const ticks=4; for(let i=0;i<=ticks;i++){ const v=mn+(mx-mn)*i/ticks; g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".1"/><text x="${p.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${esc(kg(Math.round(v*2)/2))}</text>`; }
-    const lab=[data[0], data.at(-1)].filter((d,i,a)=>i===0||d!==a[0]);
-    for(const d of lab) g+=`<text x="${X(d.date)}" y="${H-8}" text-anchor="${d===data[0]&&data.length>1?"start":"end"}" font-size="11" fill="currentColor" opacity=".6">${esc(fmtDate(d.date))}</text>`;
-    for(const [k,col] of [["max2x8","var(--ink)"],["max8","var(--or)"]]){
+    const lab=[dates[0], dates.at(-1)].filter((d,i,a)=>i===0||d!==a[0]);
+    for(const d of lab) g+=`<text x="${X(d)}" y="${H-8}" text-anchor="${d===dates[0]&&lab.length>1?"start":"end"}" font-size="11" fill="currentColor" opacity=".6">${esc(fmtDate(d))}</text>`;
+    // doelen: stippellijn op het doelgewicht, met vlag op de deadline
+    goals.forEach(gl=>{ const t=gl.type||"1x8", v=num(gl.target), col=(series.find(x=>x.key===t)||series.at(-1)).col, y=Y(v);
+      const cur=bestOf(S.chartUid,gl.exercise,t), hit=cur!=null&&cur>=v;
+      const xe=gl.deadline?X(gl.deadline):W-p.r;
+      g+=`<line x1="${p.l}" x2="${xe}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2" stroke-dasharray="6 5" opacity="${hit?.45:.85}"/>`;
+      if(gl.deadline) g+=`<line x1="${xe}" x2="${xe}" y1="${y}" y2="${y-14}" stroke="${col}" stroke-width="2"/><path d="M${xe} ${y-14}h9l-3 3.5 3 3.5h-9z" fill="${col}"/>`;
+      g+=`<text x="${p.l+4}" y="${y-6}" font-size="11.5" font-weight="700" fill="${col}">${hit?"✓ ":""}Doel ${esc(goalText(gl))}${gl.deadline?" · "+esc(fmtDate(gl.deadline)):""}</text>`;
+    });
+    for(const {key:k,col} of series){
       const ds=data.filter(d=>d[k]!=null); if(!ds.length) continue;
       g+=`<polyline fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" points="${ds.map(d=>X(d.date)+","+Y(d[k])).join(" ")}"/>`;
       g+=ds.map(d=>`<circle cx="${X(d.date)}" cy="${Y(d[k])}" r="4.5" fill="${col}"/>`).join("");
@@ -508,48 +782,102 @@ function drawChart(){
 }
 
 // ---------- doelen
-function current(uid,g){ const b=best(uid,g.exercise); return g.type==="2x8"?b.max2x8:b.max8; }
+function current(uid,g){ return bestOf(uid, g.exercise, g.type||"1x8"); }
 function reached(uid,g){ const c=current(uid,g); return c!=null && c>=g.target; }
 function goalRow(uid,g,own){
-  const c=current(uid,g), first=history(uid,g.exercise).map(h=>g.type==="2x8"?h.max2x8:h.max8).find(v=>v!=null);
+  const c=current(uid,g), first=history(uid,g.exercise).map(h=>metric(h.sets,g.type||"1x8")).find(v=>v!=null);
   const base = first!=null && first<g.target ? first : 0;
   const pct = c==null?0:Math.max(3,Math.min(100, (c-base)/((g.target-base)||1)*100));
   const hit = reached(uid,g);
-  return `<div class="goal${hit?" hit":""}"><div class="gt"><span>${esc(g.exercise)} · ${g.type==="2x8"?"2×8":"1×8"} op ${esc(kg(g.target))} kg</span>
+  return `<div class="goal${hit?" hit":""}"><div class="gt"><span>${esc(g.exercise)} · ${esc(goalText(g))}</span>
     ${own?`<button class="btn sm ghost" style="min-height:32px" data-a="delGoal" data-id="${esc(g.id)}" aria-label="Doel verwijderen">✕</button>`:""}</div>
     <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="muted" style="font-size:13px;margin-top:4px">${hit?"Gehaald!":`Nu ${kg(c)} kg`}${g.deadline?" · vóór "+fmtDate(g.deadline):""}</div></div>`;
+    <div class="muted" style="font-size:13px;margin-top:4px">${hit?"Gehaald!":`Nu ${fmtVal(c,g.type||"1x8")} ${schUnit(g.type||"1x8")}`}${g.deadline?" · vóór "+fmtDate(g.deadline):""}</div></div>`;
 }
+// ---------- oefeningen (bibliotheek)
+function viewLib(){
+  const L=lib(), mine=new Set(exercisesOf(S.uid)), cats=Object.keys(L), p1=schemesOf(S.uid)[0], nHid=(me().libHidden||[]).length+(me().libHiddenCats||[]).length;
+  let h=`<h2 class="sec">Oefeningen</h2>
+    <input class="f" id="libQ" type="search" placeholder="Zoek een oefening…" aria-label="Zoek een oefening" autocomplete="off">
+    <p class="muted" style="font-size:13px;margin:8px 2px 12px">${allEx().length} oefeningen in ${cats.length} categorieën. Tik op een oefening die je gelogd hebt voor je voortgang.</p>`;
+  h+=cats.map((cat,ci)=>{
+    const list=L[cat], open=S.libOpen[cat]!==false, customCat=!LIBRARY[cat];
+    return `<div class="card libcat" data-cat="${esc(cat)}">
+      <div class="libhead"><button class="libtoggle" data-a="libToggle" data-cat="${esc(cat)}" aria-expanded="${open}"><span class="chev">${open?"▾":"▸"}</span>${esc(cat)} <span class="cnt">${list.length}</span></button>
+        <button class="xbtn" data-a="libDelCat" data-cat="${esc(cat)}" aria-label="Categorie ${esc(cat)} verwijderen">✕</button></div>
+      <div class="libbody"${open?"":" hidden"}>
+      ${list.map(n=>{ const b=mine.has(n)?bestOf(S.uid,n,p1):null, e=mine.has(n)?bestOf(S.uid,n,"e1rm"):null;
+        return `<div class="librow" data-n="${esc(n.toLowerCase())}">
+          <button class="libname" data-a="libOpenEx" data-n="${esc(n)}"><span>${esc(n)}${isCustom(cat,n)?` <i class="tag">eigen</i>`:""}</span>
+            <span class="libstat">${b!=null?`${esc(schLabel(p1))} ${esc(fmtVal(b,p1))}`:""}${e!=null?`${b!=null?" · ":""}1RM ±${esc(kg(e))}`:""}</span></button>
+          <button class="xbtn" data-a="libDel" data-cat="${esc(cat)}" data-n="${esc(n)}" aria-label="${esc(n)} verwijderen">✕</button></div>`; }).join("")||`<div class="muted" style="padding:6px 0">Nog leeg.</div>`}
+      <div class="libadd"><input class="f" id="libIn${ci}" maxlength="50" placeholder="Nieuwe oefening in ${esc(cat)}" aria-label="Nieuwe oefening in ${esc(cat)}" data-enter="libAdd" data-cat="${esc(cat)}" data-ci="${ci}">
+        <button class="btn sm pri" data-a="libAdd" data-cat="${esc(cat)}" data-ci="${ci}">Toevoegen</button></div>
+      </div></div>`;
+  }).join("");
+  h+=`<div class="card"><label class="l" for="libNewCat">Nieuwe categorie</label>
+    <div class="libadd" style="margin-top:0"><input class="f" id="libNewCat" maxlength="30" placeholder="bijv. Onderarmen" data-enter="libAddCat"><button class="btn sm" data-a="libAddCat">Aanmaken</button></div></div>
+    ${nHid?`<button class="btn sm ghost" data-a="libRestore">Verwijderde oefeningen terugzetten (${nHid})</button>`:""}
+    <p class="muted" style="font-size:12px;margin:4px 2px">Dit is jouw eigen lijst: verwijder wat je niet doet en voeg je eigen oefeningen toe. Je vrienden merken daar niets van. Gelogde sets blijven altijd bewaard.</p>`;
+  return h;
+}
+async function addToLib(cat, name){
+  name=name.replace(/\s+/g," ").trim(); if(!name) { toast("Vul een naam in"); return false; }
+  const dup=allEx().find(x=>x.toLowerCase()===name.toLowerCase()); if(dup){ toast(`“${dup}” staat al in ${catOf(dup)}`); return dup; }
+  const p=me(), hid=p.libHidden||[], back=hid.find(x=>x.toLowerCase()===name.toLowerCase());
+  if(back && inBase(back)) return (await saveProfile({libHidden:hid.filter(x=>x!==back)})) ? back : false;
+  const cats=JSON.parse(JSON.stringify(p.libCats||{})); (cats[cat]=cats[cat]||[]).push(name);
+  return (await saveProfile({libCats:cats, libHidden:hid.filter(x=>x!==back)})) ? name : false;
+}
+function filterRows(q, sel){ q=q.trim().toLowerCase();
+  document.querySelectorAll(sel).forEach(r=>r.hidden = !!q && !r.dataset.n.includes(q));
+  document.querySelectorAll(".libcat").forEach(c=>{ if(!q){ c.hidden=false; return; } const any=[...c.querySelectorAll(".librow")].some(r=>!r.hidden); c.hidden=!any; if(any) c.querySelector(".libbody").hidden=false; });
+  document.querySelectorAll(".axcat").forEach(c=>{ c.hidden = !!q && ![...c.querySelectorAll("[data-n]")].some(r=>!r.hidden); });
+}
+function schHelp(id){ const x=SCH[id]; if(!x) return "";
+  if(x.kind==="e1rm") return "Berekend uit je beste set tot 12 reps (formule van Epley). Je hoeft dus niet echt maximaal te tillen.";
+  if(x.kind==="reps") return "Het hoogste aantal reps dat je in één set haalde, bijvoorbeeld bij pull ups of dips.";
+  if(x.kind==="vol") return "Alle sets van één training opgeteld: gewicht × reps.";
+  if(x.n===1) return `Het zwaarste gewicht waarmee je minstens ${x.r} reps haalde.`;
+  return `Het zwaarste gewicht waarmee je in één training ${x.n} sets van minstens ${x.r} reps haalde.`; }
 function viewGoals(){
   const gs=(S.goals[S.uid]||[]).slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
-  const exs=[...new Set([...exercisesOf(S.uid),...S.templates.flatMap(t=>t.exercises.filter(e=>!e.slot).map(e=>e.name)),...ALL_EX])];
+  const exs=[...new Set([...exercisesOf(S.uid),...myTemplates().flatMap(t=>t.exercises.filter(e=>!e.slot).map(e=>e.name)),...allEx()])];
+  const gPre = S.goalPreType && SCH[S.goalPreType] ? S.goalPreType : schemesOf(S.uid)[0];
   return `<h2 class="sec">Mijn doelen</h2>
     <div class="card">${gs.length?gs.map(g=>goalRow(S.uid,g,true)).join(""):`<div class="empty" style="padding:8px">Nog geen doelen.</div>`}</div>
     <h2 class="sec">Nieuw doel</h2>
-    <div class="card"><label class="l" for="gEx">Oefening</label><select class="f" id="gEx">${exs.map(x=>`<option>${esc(x)}</option>`).join("")}</select>
-    <label class="l">Soort</label><div class="seg" id="gType"><button class="on" data-t="1x8" data-a="gtype">1×8 reps</button><button data-t="2x8" data-a="gtype">2×8 reps</button></div>
-    <div class="row" style="margin-top:2px"><div class="grow"><label class="l" for="gKg">Gewicht (kg)</label><input class="f" id="gKg" inputmode="decimal"></div>
+    <div class="card"><label class="l" for="gEx">Oefening</label><select class="f" id="gEx">${exs.map(x=>`<option ${x===S.goalPre?"selected":""}>${esc(x)}</option>`).join("")}</select>
+    <label class="l" for="gType">Soort doel</label><select class="f" id="gType">${schemeOptions(gPre, null, [...new Set([...schemesOf(S.uid),"e1rm",gPre])])}</select>
+    <p class="muted" id="gHelp" style="font-size:12px;margin:6px 2px 0">${esc(schHelp(gPre))}</p>
+    <div class="row" style="margin-top:2px"><div class="grow"><label class="l" for="gKg" id="gKgL">Gewicht (kg)</label><input class="f" id="gKg" inputmode="decimal"></div>
     <div class="grow"><label class="l" for="gDl">Deadline (optioneel)</label><input class="f" type="date" id="gDl"></div></div>
     <div style="margin-top:14px"><button class="btn pri wide" data-a="addGoal">Doel toevoegen</button></div></div>`;
 }
 
 // ---------- vrienden
+function friendRow(id, removable){
+  const ss=sessionsOf(id), last=ss[0], wk=shiftDate(today(),-6), n7=ss.filter(s=>s.date>=wk).length;
+  return `<div class="frow"><button class="friend" data-a="openFriend" data-id="${esc(id)}"><span class="av${id===S.uid?" me":""}">${esc(initials(nameOf(id)))}</span>
+      <span><b>${esc(nameOf(id))}${id===S.uid?" (ik)":""}</b> <span class="inmate">#${inmateNo(id)}</span><div class="st">${last?`Laatst: ${esc(last.templateName||"training")} · ${fmtDate(last.date)}`:"Nog geen training"} · ${n7}× deze week</div></span><span class="go" style="font-family:var(--head);font-size:24px;color:var(--dim)">›</span></button>
+    ${removable?`<button class="xbtn" data-a="frRemove" data-id="${esc(id)}" aria-label="${esc(nameOf(id))} verwijderen als vriend">✕</button>`:""}</div>`;
+}
 function viewFriends(){
-  const ids=Object.keys(S.profiles).filter(id=>S.profiles[id].name);
-  const wk=Date.now()-7*864e5;
+  const fr=friendIds().sort(byName), pend=pendingIds().sort(byName), ign=ignoredIds().sort(byName);
   const toMe=S.comments.filter(c=>c.to===S.uid).sort((a,b)=>b.ts-a.ts);
   const seen=S.profiles[S.uid]?.seen||0;
-  let h=`<h2 class="sec">Vrienden</h2>`;
-  h+= ids.sort((a,b)=>a===S.uid?-1:b===S.uid?1:nameOf(a).localeCompare(nameOf(b))).map(id=>{
-    const ss=sessionsOf(id), last=ss[0];
-    const n7=ss.filter(s=>new Date(s.date).getTime()>=wk).length;
-    return `<button class="friend" data-a="openFriend" data-id="${esc(id)}"><span class="av${id===S.uid?" me":""}">${esc(initials(nameOf(id)))}</span>
-      <span><b>${esc(nameOf(id))}${id===S.uid?" (ik)":""}</b> <span class="inmate">#${inmateNo(id)}</span><div class="st">${last?`Laatst: ${esc(last.templateName||"training")} · ${fmtDate(last.date)}`:"Nog geen training"} · ${n7}× deze week</div></span><span class="go" style="font-family:var(--head);font-size:24px;color:var(--dim)">›</span></button>`;
-  }).join("");
-  if(ids.length<2) h = shareBlock(true) + h;
+  let h="";
+  if(pend.length) h+=`<h2 class="sec">Nieuwe aanmeldingen</h2>`+pend.map(id=>{ const p=S.profiles[id];
+    return `<div class="card req"><span class="av">${esc(initials(nameOf(id)))}</span><div><b>${esc(nameOf(id))}</b> <span class="inmate">#${inmateNo(id)}</span>
+      <div class="muted">${(p.friends||[]).includes(S.uid)?"Heeft jou als vriend toegevoegd":"Is nieuw bij Road to Burrows"}${p.joined?" · sinds "+esc(fmtDate(new Date(p.joined).toISOString().slice(0,10))):""}</div>
+      <div class="row" style="margin-top:10px"><button class="btn sm pri" data-a="frAccept" data-id="${esc(id)}">✓ Accepteren</button><button class="btn sm" data-a="frIgnore" data-id="${esc(id)}">Negeren</button></div></div></div>`; }).join("");
+  h+=`<h2 class="sec">Vrienden</h2>` + friendRow(S.uid,false) + fr.map(id=>friendRow(id,true)).join("");
+  if(!fr.length) h+=`<div class="card empty" style="padding:16px">Nog geen vrienden.${ign.length?" Voeg iemand toe uit de lijst hieronder, of nodig je crew uit.":" Nodig je crew uit."}</div>` + shareBlock(true);
+  if(ign.length) h+=`<h2 class="sec">Anderen in de app</h2><div class="card">${ign.map(id=>`<div class="librow"><span class="grow" style="padding:10px 0">${esc(nameOf(id))} <span class="inmate">#${inmateNo(id)}</span></span><button class="btn sm" data-a="frAccept" data-id="${esc(id)}">+ Toevoegen</button></div>`).join("")}</div>`;
   h+=`<h2 class="sec">Berichten aan mij</h2>`;
   h+= toMe.length ? `<div class="card">${toMe.slice(0,30).map(c=>`<div class="cm"${c.ts>seen?' style="border-color:var(--ok)"':""}><div>${esc(c.text)}</div><div class="by">${esc(nameOf(c.from))} · ${new Date(c.ts).toLocaleString("nl-NL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${c.about?" · over "+esc(c.about):""}</div></div>`).join("")}</div>` : `<div class="card empty">Nog geen berichten.</div>`;
   if(toMe.some(c=>c.ts>seen)) markSeen();
+  if(fr.length) h+=`<button class="btn sm ghost" style="margin-top:4px" data-a="openShare">+ Iemand uitnodigen</button>`;
   return h;
 }
 function viewFriend(){
@@ -563,29 +891,77 @@ function viewFriend(){
       <textarea class="f" id="cmT" maxlength="400" placeholder="Sterke bench vandaag!"></textarea>
       <div class="row" style="margin-top:10px"><select class="f grow" id="cmAbout" style="flex:1 1 160px" aria-label="Over"><option value="">Algemeen</option>${ss.slice(0,5).map(s=>`<option value="${esc((s.templateName||"training")+" "+fmtDate(s.date))}">${esc((s.templateName||"training")+" · "+fmtDate(s.date))}</option>`).join("")}</select>
       <button class="btn pri" data-a="sendCm">Versturen</button></div></div>`}
+    ${own?"":`<h2 class="sec">Workouts van ${esc(nameOf(id))}</h2><div class="card">${S.templates.filter(t=>t.owner===id).map(t=>`<div class="sess"><div class="row"><h4 class="grow">${esc(t.name)}</h4><button class="btn sm" data-a="copyTpl" data-id="${esc(t.id)}">Kopiëren</button></div><div class="sx">${esc(t.exercises.map(e=>e.name).join(" · "))}</div></div>`).join("")||`<div class="muted">${esc(nameOf(id))} heeft nog geen eigen workouts.</div>`}</div>`}
     <h2 class="sec">Doelen</h2><div class="card">${gs.length?gs.map(g=>goalRow(id,g,false)).join(""):`<div class="muted">Geen doelen.</div>`}</div>
     <h2 class="sec">Voortgang</h2>${progressBlock(id, S.prog.fex)}
     <h2 class="sec">Trainingen</h2><div class="card">${ss.length?ss.slice(0,12).map(s=>sessRow(s,false)).join(""):`<div class="muted">Nog niets gelogd.</div>`}</div>
-    <h2 class="sec">Opmerkingen</h2><div class="card">${cm.length?cm.map(c=>`<div class="cm"><div>${esc(c.text)}</div><div class="by">${esc(nameOf(c.from))} · ${new Date(c.ts).toLocaleString("nl-NL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${c.about?" · over "+esc(c.about):""}${c.from===S.uid?` · <button class="btn sm ghost" style="min-height:28px;padding:0 4px;font-size:12px" data-a="delCm" data-id="${esc(c.id)}">verwijder</button>`:""}</div></div>`).join(""):`<div class="muted">Nog geen opmerkingen.</div>`}</div>`;
+    <h2 class="sec">Opmerkingen</h2><div class="card">${cm.length?cm.map(c=>`<div class="cm"><div>${esc(c.text)}</div><div class="by">${esc(nameOf(c.from))} · ${new Date(c.ts).toLocaleString("nl-NL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${c.about?" · over "+esc(c.about):""}${c.from===S.uid?` · <button class="btn sm ghost" style="min-height:28px;padding:0 4px;font-size:12px" data-a="delCm" data-id="${esc(c.id)}">verwijder</button>`:""}</div></div>`).join(""):`<div class="muted">Nog geen opmerkingen.</div>`}</div>
+    ${!own&&friendIds().includes(id)?`<button class="btn sm ghost danger" data-a="frRemove" data-id="${esc(id)}">Verwijderen als vriend</button>`:""}
+    ${!own&&!friendIds().includes(id)?`<button class="btn pri wide" data-a="frAccept" data-id="${esc(id)}">+ Toevoegen als vriend</button>`:""}`;
 }
+
+// ---------- profiel
+function viewProfile(){
+  const p=me(), yr=new Date().getFullYear();
+  if(!S.pfSch) S.pfSch=[...schemesOf(S.uid)];
+  const bmi = p.weight>0 && p.height>0 ? p.weight/((p.height/100)**2) : null;
+  const wl=p.weightLog||[], prev=wl.length>1?wl[wl.length-2]:null;
+  const lifts=Object.keys(STANDARDS).map(ex=>{ const b=bestE1(S.uid,ex); return b?{ex, one:b.v, lv:level(S.uid,ex,b.v)}:null; }).filter(Boolean);
+  const groups=[...new Set(SCHEMES.map(x=>x.g))];
+  return `<h2 class="sec">Profiel</h2>
+    <div class="card"><div class="row"><span class="av me" style="width:56px;height:56px;font-size:24px">${esc(initials(nameOf(S.uid)))}</span>
+      <div><h2 style="font-size:30px">${esc(nameOf(S.uid))}</h2><div class="inmate">Nr. ${inmateNo(S.uid)}</div></div></div>
+      <label class="l" for="pfName">Naam</label><input class="f" id="pfName" maxlength="30" value="${esc(p.name||"")}">
+      <div class="pgrid">
+        <div><label class="l" for="pfKg">Gewicht (kg)</label><input class="f" id="pfKg" inputmode="decimal" value="${p.weight>0?esc(kg(p.weight)):""}" placeholder="bijv. 80"></div>
+        <div><label class="l" for="pfCm">Lengte (cm)</label><input class="f" id="pfCm" inputmode="numeric" value="${p.height>0?esc(p.height):""}" placeholder="bijv. 185"></div>
+        <div><label class="l" for="pfYr">Geboortejaar</label><input class="f" id="pfYr" inputmode="numeric" value="${p.birthYear?esc(p.birthYear):""}" placeholder="bijv. 2004"></div>
+        <div><label class="l" for="pfSex">Geslacht</label><select class="f" id="pfSex"><option value="">Zeg ik liever niet</option><option value="m" ${p.sex==="m"?"selected":""}>Man</option><option value="v" ${p.sex==="v"?"selected":""}>Vrouw</option></select></div>
+      </div>
+      <label class="l" for="pfExp">Hoe lang train je al serieus?</label><select class="f" id="pfExp"><option value="">Kies…</option>${EXP.map(([v,l])=>`<option value="${v}" ${p.exp===v?"selected":""}>${esc(l)}</option>`).join("")}</select>
+      <label class="l" for="pfDays">Hoe vaak wil je per week trainen?</label><select class="f" id="pfDays"><option value="">Kies…</option>${[1,2,3,4,5,6,7].map(n=>`<option ${p.perWeek===n?"selected":""}>${n}</option>`).join("")}</select>
+      ${prev?`<p class="muted" style="font-size:13px;margin:8px 2px 0">Vorige weging: ${esc(kg(prev.kg))} kg op ${esc(fmtDate(prev.date))}${p.weight?` (${p.weight-prev.kg>=0?"+":""}${esc(kg(Math.round((p.weight-prev.kg)*10)/10))} kg)`:""}</p>`:""}
+    </div>
+    <h2 class="sec">Zo train ik</h2>
+    <div class="card"><p class="muted" style="margin:0">Kies de schema's die je echt gebruikt. Voortgang, doelen, tips en PR's laten alleen deze zien. De geschatte 1RM blijft altijd zichtbaar. Je <b>eerste keuze</b> gebruikt de app voor tips tijdens het trainen.</p>
+      ${groups.map(gr=>`<div class="axh">${esc(gr)}</div><div class="chips" style="margin-top:0">${SCHEMES.filter(x=>x.g===gr).map(x=>x.id==="e1rm"
+        ? `<button class="chip on" disabled title="Altijd aan">${esc(x.label)} ✓</button>`
+        : `<button class="chip${S.pfSch.includes(x.id)?" on":""}" data-a="pfSch" data-id="${x.id}">${esc(x.label)}</button>`).join("")}</div>`).join("")}
+      <p style="margin:12px 0 0;font-size:14px" id="pfMain">${pfMainText()}</p></div>
+    <div class="row" style="margin-top:4px"><button class="btn pri grow" data-a="pfSave">Profiel opslaan</button></div>
+    <h2 class="sec">Jouw cijfers</h2>
+    <div class="card">
+      <div class="stats2">
+        <div><b>${bmi?esc(kg(Math.round(bmi*10)/10)):"–"}</b><span>BMI${bmi?" (zegt weinig bij veel spiermassa)":""}</span></div>
+        <div><b>${p.birthYear?yr-p.birthYear:"–"}</b><span>leeftijd</span></div>
+        <div><b>${sessionsOf(S.uid).filter(s=>s.date>=shiftDate(today(),-27)).length}${p.perWeek?" / "+p.perWeek*4:""}</b><span>trainingen laatste 4 weken${p.perWeek?" (doel)":""}</span></div>
+        <div><b>${streak(S.uid)}</b><span>weken op rij getraind</span></div>
+      </div>
+      ${lifts.length?`<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Oefening</th><th>Geschatte 1RM</th><th>× lichaamsgewicht</th><th>Niveau</th></tr></thead><tbody>
+        ${lifts.map(l=>`<tr><td>${esc(l.ex)}</td><td>${esc(kg(round25(l.one)))} kg</td><td>${p.weight>0?esc(kg(Math.round(l.one/p.weight*100)/100))+"×":"–"}</td><td>${l.lv?esc(l.lv.name):"–"}</td></tr>`).join("")}</tbody></table></div>`:""}
+      <p class="muted" style="font-size:12px;margin:10px 0 0">Gewicht, geslacht, leeftijd en ervaring maken de voorspeller en je niveau nauwkeuriger. Ze zijn zichtbaar voor andere gebruikers van de app, omdat de leaderboard ze gebruikt. Vul alleen in wat je wilt delen.</p>
+    </div>
+    <div class="row" style="margin-top:8px">${window.RTB_signOut?`<button class="btn grow" data-a="signOut">Uitloggen</button>`:""}</div>`;
+}
+function pfMainText(){ const a=S.pfSch||[]; return a.length ? `Tips gebruiken <b>${esc(schLabel(a[0]))}</b>${a.length>1?`, voortgang toont ook ${a.slice(1).map(x=>esc(schLabel(x))).join(", ")}`:""}.` : `Niets gekozen: de app gebruikt dan 2×8 en 1×8.`; }
 
 // ------------------------------------------------------------------ dialoog: workout-editor
 function tplEditor(t){
-  S.edit = t ? JSON.parse(JSON.stringify(t)) : {id:uidGen(), name:"", order:S.templates.length+1, exercises:[]};
+  S.edit = t ? JSON.parse(JSON.stringify(t)) : {id:uidGen(), name:"", order:myTemplates().length+1, exercises:[], owner:S.uid};
   renderEditor(); $("dlg").showModal();
 }
 function renderEditor(){
   const t=S.edit;
   $("dlgc").innerHTML = `<h2 style="font-size:26px;margin-bottom:6px">${S.templates.some(x=>x.id===t.id)?"Workout aanpassen":"Nieuwe workout"}</h2>
-    ${S.templates.length && S.templates.some(x=>x.id===t.id) ? `<select class="f" id="tplPick" style="margin-bottom:8px">${S.templates.map(x=>`<option value="${esc(x.id)}" ${x.id===t.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select>`:""}
+    ${S.templates.some(x=>x.id===t.id) ? `<select class="f" id="tplPick" style="margin-bottom:8px">${myTemplates().map(x=>`<option value="${esc(x.id)}" ${x.id===t.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select>`:""}
     <label class="l" for="tplName">Naam</label><input class="f" id="tplName" value="${esc(t.name)}" maxlength="40">
     <label class="l">Oefeningen</label>
     ${t.exercises.map((e,i)=>`<div class="row" style="margin-bottom:6px"><span class="grow">${i+1}. ${esc(e.slot?e.slot+" (kies ter plekke)":e.name)}</span>
       <button class="btn sm" data-a="tUp" data-i="${i}" aria-label="Omhoog" ${i?"":"disabled"}>↑</button><button class="btn sm" data-a="tDel" data-i="${i}" aria-label="Verwijder">✕</button></div>`).join("")||'<div class="muted">Nog geen oefeningen.</div>'}
     <div class="row" style="margin-top:8px"><select class="f grow" id="tplAdd" style="flex:1 1 200px"><option value="">+ Oefening kiezen…</option>
-      ${Object.entries(LIBRARY).map(([k,v])=>`<optgroup label="${esc(k)}"><option value="slot:${esc(k)}">${esc(k)}: kies ter plekke</option>${v.map(o=>`<option>${esc(o)}</option>`).join("")}</optgroup>`).join("")}</select></div>
+      ${Object.entries(lib()).map(([k,v])=>`<optgroup label="${esc(k)}"><option value="slot:${esc(k)}">${esc(k)}: kies ter plekke</option>${v.map(o=>`<option>${esc(o)}</option>`).join("")}</optgroup>`).join("")}</select></div>
     <div class="row" style="margin-top:16px"><button class="btn grow" data-a="tCancel">Annuleren</button><button class="btn pri grow" data-a="tSave">Opslaan</button></div>
-    <p class="muted" style="font-size:12px">Workouts zijn gedeeld: je vrienden zien en gebruiken dezelfde lijst.</p>`;
+    <p class="muted" style="font-size:12px">${t.owner?"Dit is jouw workout. Vrienden kunnen hem bekijken en kopiëren.":"Dit is een standaardworkout. Pas je hem aan, dan krijg je je eigen versie en blijft hij voor anderen hetzelfde."}</p>`;
 }
 
 // ------------------------------------------------------------------ opslag
@@ -602,10 +978,24 @@ async function markSeen(){ const p=S.profiles[S.uid]; if(!p) return; const ts=Da
 // ------------------------------------------------------------------ acties
 const A = {
   async saveName(){ const n=$("nm").value.trim(); if(!n) return toast("Vul een naam in");
-    const p={name:n, joined:S.profiles[S.uid]?.joined||Date.now(), seen:S.profiles[S.uid]?.seen||0};
+    const p={friends:[], ignored:[], ...me(), name:n, joined:S.profiles[S.uid]?.joined||Date.now(), seen:S.profiles[S.uid]?.seen||0};
     if(await dbSet("profiles/"+S.uid, p)){ S.profiles[S.uid]=p; render(); } },
   start(el){ const t=S.templates.find(x=>x.id===el.dataset.id); if(!t) return;
     if(loadDraft() && !confirmInline("Je hebt nog een training bezig. Die wordt vervangen.")) return; startWorkout(t); },
+  pastOpen(){ const y=shiftDate(today(),-1);
+    const quick=[-1,-2,-3,-7].map(d=>shiftDate(today(),d));
+    $("dlgc").innerHTML=`<h2 style="font-size:26px">Eerdere training</h2>
+      <p class="muted">Vul een training in die je al gedaan hebt. Tips en PR's kijken alleen naar wat je vóór die dag deed.</p>
+      <label class="l" for="pDate">Datum</label><input class="f" type="date" id="pDate" value="${y}" max="${today()}">
+      <div class="chips">${quick.map((d,i)=>`<button class="chip${i===0?" on":""}" data-a="pastDay" data-d="${d}">${i===0?"Gisteren":i===1?"Eergisteren":esc(longDate(d))}</button>`).join("")}</div>
+      <label class="l" for="pTpl">Workout</label><select class="f" id="pTpl">${myTemplates().map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("")}</select>
+      <div class="row" style="margin-top:16px"><button class="btn grow" data-a="dClose">Annuleren</button><button class="btn pri grow" data-a="pastGo">Invullen ›</button></div>`;
+    $("dlg").showModal(); },
+  pastDay(el){ $("pDate").value=el.dataset.d; document.querySelectorAll("#dlgc .chip").forEach(c=>c.classList.toggle("on",c===el)); },
+  pastGo(){ const d=$("pDate").value, t=S.templates.find(x=>x.id===$("pTpl").value);
+    if(!d) return toast("Kies een datum"); if(d>today()) return toast("Die datum ligt in de toekomst"); if(!t) return;
+    if(loadDraft() && !confirmInline("Je hebt nog een training bezig. Die wordt vervangen.")) return;
+    $("dlg").close(); startWorkout(t, d); },
   resume(){ S.W=loadDraft(); render(); },
   discard(){ S.W=null; saveDraft(); render(); },
   woClose(){ S.W=null; render(); toast("Bewaard als concept"); },
@@ -617,14 +1007,48 @@ const A = {
     v=Math.round((v+d)*100)/100; if(k==="r") v=Math.max(0,v); s[k]=String(v).replace(".",","); saveDraft(); render(); },
   addSet(){ const e=S.W.ex[S.W.idx]; e.sets.push({w:e.sets.at(-1)?.w||"",r:""}); saveDraft(); render(); },
   delSet(){ const e=S.W.ex[S.W.idx]; if(e.sets.length>1) e.sets.pop(); saveDraft(); render(); },
-  copyLast(){ const e=S.W.ex[S.W.idx], l=lastSets(S.uid,e.name,S.W.editing?S.W.id:null); if(!l) return;
+  copyLast(){ const e=S.W.ex[S.W.idx], l=lastSets(S.uid,e.name,S.W.editing?S.W.id:null,cutoff(S.W)); if(!l) return;
     e.sets=l.sets.map(s=>({w:String(s.w??"").replace(".",","), r:String(s.r??"")})); saveDraft(); render(); },
   reslot(){ const e=S.W.ex[S.W.idx]; e.name=""; saveDraft(); render(); },
-  addEx(){ const opts=ALL_EX; $("dlgc").innerHTML=`<h2 style="font-size:24px">Oefening toevoegen</h2><label class="l" for="addSel">Oefening</label>
-      <select class="f" id="addSel">${Object.entries(LIBRARY).map(([k,v])=>`<optgroup label="${esc(k)}">${v.map(o=>`<option>${esc(o)}</option>`).join("")}</optgroup>`).join("")}</select>
+  addExOld(){ $("dlgc").innerHTML=`<h2 style="font-size:24px">Oefening toevoegen</h2><label class="l" for="addSel">Oefening</label>
+      <select class="f" id="addSel">${Object.entries(lib()).map(([k,v])=>`<optgroup label="${esc(k)}">${v.map(o=>`<option>${esc(o)}</option>`).join("")}</optgroup>`).join("")}</select>
       <label class="l" for="addOwn">Of typ een eigen naam</label><input class="f" id="addOwn" maxlength="50">
       <div class="row" style="margin-top:14px"><button class="btn grow" data-a="dClose">Annuleren</button><button class="btn pri grow" data-a="addExOk">Toevoegen</button></div>`; $("dlg").showModal(); },
   addExOk(){ const n=$("addOwn").value.trim()||$("addSel").value; S.W.ex.splice(S.W.idx+1,0,{name:n,slot:null,sets:[{w:"",r:""},{w:"",r:""}]}); S.W.idx++; $("dlg").close(); saveDraft(); render(); },
+  addEx(){ const L=lib(), recent=[...new Set(sessionsOf(S.uid).flatMap(x=>(x.exercises||[]).map(e=>e.name)))].filter(Boolean).slice(0,6);
+    const pick=n=>`<button class="axpick" data-a="addPick" data-n="${esc(n.toLowerCase())}" data-name="${esc(n)}">${esc(n)}</button>`;
+    $("dlgc").innerHTML=`<h2 style="font-size:24px">Oefening toevoegen</h2>
+      <input class="f" id="axQ" type="search" placeholder="Zoek…" aria-label="Zoek een oefening" autocomplete="off" style="margin:8px 0 10px">
+      <div class="axlist">${recent.length?`<div class="axcat"><div class="axh">Recent</div><div class="axwrap">${recent.map(pick).join("")}</div></div>`:""}
+      ${Object.entries(L).map(([c,v])=>`<div class="axcat"><div class="axh">${esc(c)}</div><div class="axwrap">${v.map(pick).join("")}</div></div>`).join("")}</div>
+      <details class="axnew"><summary>Staat hij er niet bij? Nieuwe oefening</summary>
+        <label class="l" for="axName">Naam</label><input class="f" id="axName" maxlength="50">
+        <label class="l" for="axCat">Categorie</label><select class="f" id="axCat">${Object.keys(L).map(c=>`<option>${esc(c)}</option>`).join("")}</select>
+        <button class="btn pri wide" style="margin-top:10px" data-a="addNew">Toevoegen aan bibliotheek en training</button></details>
+      <button class="btn wide" style="margin-top:12px" data-a="dClose">Annuleren</button>`;
+    $("dlg").showModal(); },
+  addPick(el){ insertEx(el.dataset.name); },
+  async addNew(){ const n=await addToLib($("axCat").value, $("axName").value); if(n) insertEx(n); },
+  goalFor(el){ S.goalPre=el.dataset.n; S.goalPreType=el.dataset.m||null; location.hash="goals"; },
+  showMetric(el){ S.prog.metric=el.dataset.m; try{ localStorage.setItem("rtb_metric",S.prog.metric); }catch{} render(); },
+  libToggle(el){ const c=el.dataset.cat; S.libOpen[c]=S.libOpen[c]===false; render(); },
+  async libAdd(el){ const i=$("libIn"+el.dataset.ci); const raw=i.value.replace(/\s+/g," ").trim(); const n=await addToLib(el.dataset.cat, raw); if(n && n===raw){ toast(`${n} toegevoegd`); render(); setTimeout(()=>$("libIn"+el.dataset.ci)?.focus(),0); } },
+  async libAddCat(){ const n=$("libNewCat").value.replace(/\s+/g," ").trim(); if(!n) return toast("Vul een naam in");
+    if(Object.keys(lib()).some(c=>c.toLowerCase()===n.toLowerCase())) return toast("Die categorie bestaat al");
+    if(catInBase(n) && (me().libHiddenCats||[]).includes(n)){ if(await saveProfile({libHiddenCats:me().libHiddenCats.filter(x=>x!==n)})){ toast("Categorie teruggezet"); render(); } return; }
+    const p=me(), cats=JSON.parse(JSON.stringify(p.libCats||{})); cats[n]=cats[n]||[];
+    if(await saveProfile({libCats:cats, libHiddenCats:(p.libHiddenCats||[]).filter(x=>x.toLowerCase()!==n.toLowerCase())})){ toast("Categorie aangemaakt"); render(); } },
+  async libDel(el){ const {cat,n}=el.dataset; if(!confirmInline(`${n} verwijderen?`)) return;
+    const p=me(), cats=JSON.parse(JSON.stringify(p.libCats||{})); for(const k in cats) cats[k]=cats[k].filter(x=>x!==n);
+    const hid=inBase(n) ? [...new Set([...(p.libHidden||[]), n])] : (p.libHidden||[]);
+    if(await saveProfile({libCats:cats, libHidden:hid})){ toast(`${n} verwijderd`); render(); } },
+  async libDelCat(el){ const c=el.dataset.cat; if(!confirmInline(`Categorie ${c} met alle oefeningen verwijderen?`)) return;
+    const p=me(), cats=JSON.parse(JSON.stringify(p.libCats||{})); delete cats[c];
+    const hc=catInBase(c) ? [...new Set([...(p.libHiddenCats||[]), c])] : (p.libHiddenCats||[]);
+    if(await saveProfile({libCats:cats, libHiddenCats:hc})){ toast("Categorie verwijderd"); render(); } },
+  async libRestore(){ if(await saveProfile({libHidden:[], libHiddenCats:[]})){ toast("Oefeningen teruggezet"); render(); } },
+  libOpenEx(el){ const n=el.dataset.n; if(!exercisesOf(S.uid).includes(n)) return toast("Nog niet gelogd");
+    S.prog.who=S.uid; S.prog.ex=n; location.hash="progress"; },
   dClose(){ $("dlg").close(); },
   finish(){ $("app").innerHTML=viewFinish(); window.scrollTo(0,0); },
   backToEx(){ render(); },
@@ -640,11 +1064,18 @@ const A = {
       ex:(s.exercises||[]).map(e=>({name:e.name, slot:null, sets:e.sets.map(x=>({w:String(x.w).replace(".",","), r:String(x.r)}))}))};
     if(!S.W.ex.length) S.W.ex=[{name:"Bench Press",slot:null,sets:[{w:"",r:""}]}];
     render(); window.scrollTo(0,0); },
+  async delSessRow(el){ const s=sessionsOf(S.uid).find(x=>x.id===el.dataset.id); if(!s) return;
+    if(!confirmInline(`Training van ${fmtDate(s.date)} verwijderen?`)) return;
+    if(await dbDel(`sessions/${S.uid}/items/${s.id}`)) toast("Training verwijderd"); },
+  exDel(){ const W=S.W, e=W.ex[W.idx]; if(W.ex.length<2) return toast("Een training heeft minstens één oefening");
+    const filled=e.sets.some(x=>num(x.w)!=null||num(x.r)!=null);
+    if(filled && !confirmInline(`${e.name||e.slot} met ingevulde sets verwijderen?`)) return;
+    W.ex.splice(W.idx,1); W.idx=Math.min(W.idx,W.ex.length-1); saveDraft(); toast("Oefening verwijderd"); render(); },
   async delSess(){ if(!confirmInline("Deze training verwijderen?")) return;
     if(await dbDel(`sessions/${S.uid}/items/${S.W.id}`)){ S.W=null; saveDraft(); toast("Verwijderd"); render(); } },
   gtype(el){ document.querySelectorAll("#gType button").forEach(b=>b.classList.toggle("on",b===el)); },
   async addGoal(){ const t=num($("gKg").value); if(t==null) return toast("Vul een gewicht in");
-    const g={exercise:$("gEx").value, type:document.querySelector("#gType .on").dataset.t, target:t, deadline:$("gDl").value||null, createdAt:Date.now()};
+    const g={exercise:$("gEx").value, type:$("gType").value, target:t, deadline:$("gDl").value||null, createdAt:Date.now()};
     const id=uidGen(); if(await dbSet(`goals/${S.uid}/items/${id}`, g)) toast("Doel toegevoegd"); },
   async delGoal(el){ await dbDel(`goals/${S.uid}/items/${el.dataset.id}`); },
   openFriend(el){ S.friend=el.dataset.id; S.prog.fex=null; render(); window.scrollTo(0,0); },
@@ -669,24 +1100,61 @@ const A = {
   async copyLink(){ try{ await navigator.clipboard.writeText(APP_URL); toast("Link gekopieerd"); }
     catch{ const i=$("shareUrl"); if(i){ i.focus(); i.select(); try{ document.execCommand("copy"); toast("Link gekopieerd"); }catch{ toast("Selecteer en kopieer de link"); } } } },
   newTpl(){ tplEditor(null); },
-  editTpl(){ tplEditor(S.templates[0]); },
+  editTpl(){ tplEditor(myTemplates()[0]); },
+  async delTpl(el){ const t=S.templates.find(x=>x.id===el.dataset.id); if(!t) return; if(!confirmInline(`${t.name} verwijderen?`)) return;
+    if(t.owner===S.uid){ if(await dbDel("templates/"+t.id)) toast("Workout verwijderd"); return; }
+    if(await saveProfile({hiddenTpl:[...new Set([...(me().hiddenTpl||[]), t.id])]})){ toast("Workout verwijderd. Terugzetten kan onder de lijst."); render(); } },
+  async restoreTpl(){ if(await saveProfile({hiddenTpl:[]})){ toast("Standaardworkouts staan er weer"); render(); } },
+  async copyTpl(el){ const t=S.templates.find(x=>x.id===el.dataset.id); if(!t) return;
+    const taken=myTemplates().some(x=>x.name===t.name);
+    const data={name:taken?t.name+" ("+nameOf(t.owner)+")":t.name, exercises:JSON.parse(JSON.stringify(t.exercises)), order:myTemplates().length+1, owner:S.uid, copiedFrom:t.id};
+    if(await dbSet("templates/"+uidGen(), data)) toast(`${data.name} staat nu bij je workouts`); },
+  goProfile(){ location.hash="profile"; },
+  pfSch(el){ const id=el.dataset.id, a=S.pfSch; const i=a.indexOf(id); if(i>=0) a.splice(i,1); else a.push(id); el.classList.toggle("on", i<0); $("pfMain").innerHTML=pfMainText(); },
+  async pfSave(){
+    const n=$("pfName").value.trim(); if(!n) return toast("Vul een naam in");
+    const w=num($("pfKg").value), h=num($("pfCm").value), y=num($("pfYr").value), yr=new Date().getFullYear();
+    if(w!=null && (w<30||w>300)) return toast("Gewicht moet tussen 30 en 300 kg liggen");
+    if(h!=null && (h<120||h>230)) return toast("Lengte moet tussen 120 en 230 cm liggen");
+    if(y!=null && (y<1930||y>yr-10)) return toast("Dat geboortejaar klopt niet");
+    const p=me(); let log=[...(p.weightLog||[])];
+    if(w!=null && w!==p.weight){ log=log.filter(x=>x.date!==today()); log.push({date:today(), kg:w}); log=log.slice(-100); }
+    const patch={name:n, weight:w, height:h!=null?Math.round(h):null, birthYear:y!=null?Math.round(y):null, sex:$("pfSex").value||null,
+      exp:$("pfExp").value||null, perWeek:num($("pfDays").value), schemes:[...S.pfSch], weightLog:log};
+    if(await saveProfile(patch)){ S.pfSch=null; toast("Profiel opgeslagen"); render(); } },
+  async frAccept(el){ const id=el.dataset.id, p=me();
+    if(await saveProfile({friends:[...new Set([...(p.friends||[]), id])], ignored:(p.ignored||[]).filter(x=>x!==id)})){ toast(`${nameOf(id)} is nu je vriend`); render(); } },
+  async frIgnore(el){ const id=el.dataset.id, p=me();
+    if(await saveProfile({ignored:[...new Set([...(p.ignored||[]), id])]})){ toast("Genegeerd. Toevoegen kan later nog bij Vrienden."); render(); } },
+  async frRemove(el){ const id=el.dataset.id, p=me(); if(!confirmInline(`${nameOf(id)} verwijderen als vriend?`)) return;
+    if(await saveProfile({friends:(p.friends||[]).filter(x=>x!==id), ignored:[...new Set([...(p.ignored||[]), id])]})){ if(S.friend===id) stopFriend(); toast(`${nameOf(id)} is geen vriend meer`); render(); } },
   tUp(el){ const i=+el.dataset.i, a=S.edit.exercises; [a[i-1],a[i]]=[a[i],a[i-1]]; renderEditor(); },
   tDel(el){ S.edit.exercises.splice(+el.dataset.i,1); renderEditor(); },
   tCancel(){ $("dlg").close(); },
   async tSave(){ const t=S.edit; t.name=$("tplName").value.trim(); if(!t.name) return toast("Geef de workout een naam");
     if(!t.exercises.length) return toast("Voeg minstens één oefening toe");
-    const {id,...data}=t; if(await dbSet("templates/"+id, data)){ $("dlg").close(); toast("Workout opgeslagen"); } },
+    const orig=S.templates.find(x=>x.id===t.id);
+    if(orig && orig.owner!==S.uid){ // standaardworkout: eigen kopie maken en de standaard verbergen
+      const {id,...data}=t; data.owner=S.uid; data.copiedFrom=orig.id;
+      if(await dbSet("templates/"+uidGen(), data)){ if(!orig.owner) await saveProfile({hiddenTpl:[...new Set([...(me().hiddenTpl||[]), orig.id])]}); $("dlg").close(); toast("Opgeslagen als jouw eigen versie"); render(); }
+      return; }
+    const {id,...data}=t; data.owner=S.uid; if(await dbSet("templates/"+id, data)){ $("dlg").close(); toast("Workout opgeslagen"); } },
 };
 // inline bevestiging (confirm() werkt niet in het frame): tweede klik binnen 4 s
 let pending=null;
+function insertEx(n){ const W=S.W; if(!W) return; W.ex.splice(W.idx+1,0,{name:n,slot:null,sets:[{w:"",r:""},{w:"",r:""}]}); W.idx++; $("dlg").close(); saveDraft(); render(); window.scrollTo(0,0); }
 function confirmInline(msg){ const k=msg; if(pending && pending.k===k && Date.now()-pending.t<4000){ pending=null; return true; } pending={k,t:Date.now()}; toast(msg+" Tik nog een keer om te bevestigen."); return false; }
 
 document.addEventListener("click", e=>{ const el=e.target.closest("[data-a]"); if(!el) return; const f=A[el.dataset.a]; if(f){ e.preventDefault(); f(el); } });
+document.addEventListener("keydown", e=>{ const el=e.target; if(e.key==="Enter" && el.dataset?.enter){ e.preventDefault(); A[el.dataset.enter]?.(el); } });
 document.addEventListener("input", e=>{
   const el=e.target;
+  if(el.id==="libQ") return filterRows(el.value, ".librow");
+  if(el.id==="axQ") return filterRows(el.value, ".axpick");
+  if(["pW","pR","pN","pT"].includes(el.id)) return $("pOut").innerHTML=predOut($("pT").dataset.ex);
   if(S.W && el.dataset.k && el.closest(".set")){ const s=S.W.ex[S.W.idx].sets[+el.dataset.i]; s[el.dataset.k]=el.value; saveDraft();
     // PR-badges en vinkje live bijwerken zonder het veld opnieuw te tekenen
-    const e2=S.W.ex[S.W.idx], b=best(S.uid,e2.name,S.W.editing?S.W.date:null), prs=prList(b, rm8(e2.sets));
+    const e2=S.W.ex[S.W.idx], prs=prList2(e2.name, e2.sets, cutoff(S.W));
     $("prs").innerHTML=prs.map(p=>`<span class="pr">${esc(p)}</span>`).join("");
     el.closest(".set").classList.toggle("ok", num(s.w)!=null&&num(s.r)!=null);
     document.querySelectorAll(".dots button")[S.W.idx]?.classList.toggle("done", e2.sets.some(x=>num(x.w)!=null&&num(x.r)!=null));
@@ -698,6 +1166,9 @@ document.addEventListener("change", e=>{
   const el=e.target;
   if(el.id==="slotSel" && el.value){ const ex=S.W.ex[S.W.idx];
     if(el.value==="__other"){ A.addEx(); return; } ex.name=el.value; saveDraft(); render(); }
+  if(el.id==="mSel"){ S.prog.metric=el.value; try{ localStorage.setItem("rtb_metric",el.value); }catch{} render(); }
+  if(el.id==="pfDays"||el.id==="pfExp"||el.id==="pfSex") return;
+  if(el.id==="gType"){ $("gHelp").textContent=schHelp(el.value); $("gKgL").textContent = schUnit(el.value)==="reps" ? "Aantal reps" : el.value==="vol" ? "Volume (kg)" : "Gewicht (kg)"; }
   if(el.id==="exSel"){ if(S.view==="friends") S.prog.fex=el.value; else S.prog.ex=el.value; render(); }
   if(el.id==="whoSel"){ S.prog.who=el.value; S.prog.ex=null; watchUser(el.value); render(); }
   if(el.id==="tplAdd" && el.value){ const v=el.value; S.edit.exercises.push(v.startsWith("slot:")?{name:v.slice(5),slot:v.slice(5)}:{name:v}); renderEditor(); }
@@ -714,7 +1185,7 @@ function watchUser(id){
 }
 async function boot(hot){
   if(hot?.W) S.W=hot.W;
-  const v=location.hash.slice(1); if(["train","progress","goals","friends"].includes(v)) S.view=v;
+  const v=location.hash.slice(1); if(["train","progress","lib","goals","friends","profile"].includes(v)) S.view=v;
   render();
   const [db,user]=await Promise.all([window.claude.use("db"), window.claude.use("user")]);
   const timer=setTimeout(()=>{ if(!S.ready){ S.err="De database reageert niet. Controleer je internet en probeer het opnieuw."; render(); } },15000);
@@ -725,7 +1196,7 @@ async function boot(hot){
   db.collection("profiles").onSnapshot(snap=>{ S.profiles={}; for(const d of snap.docs){ S.profiles[d.id]=d.data(); watchUser(d.id); } if(!S.ready && !snap.metadata?.fromCache) done(); else if(S.ready && !(S.W&&S.view==="train")) render(); },
     err=>{ console.error(err); S.err="Geen toegang tot de gedeelde gegevens."; render(); });
   db.collection("templates").onSnapshot(snap=>{ S.templates=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||99)-(b.order||99)); if(!S.ready && !snap.metadata?.fromCache) done(); else if(S.ready && !S.W) render(); }, err=>console.error(err));
-  db.collection("settings").onSnapshot(snap=>{ const d=snap.docs.find(x=>x.id==="hero"); S.hero=d?d.data():{}; if(S.ready && !S.W) render(); }, err=>console.error(err));
+  db.collection("settings").onSnapshot(snap=>{ const d=snap.docs.find(x=>x.id==="hero"); S.hero=d?d.data():{}; const L=snap.docs.find(x=>x.id==="library"); S.lib=L?L.data():{cats:{}}; if(S.ready && !S.W) render(); }, err=>console.error(err));
   window.claude.use("assets").then(a=>{ S.assets=a; if(S.ready && !S.W) render(); }).catch(()=>{});
   db.collection("comments").onSnapshot(snap=>{ S.comments=snap.docs.map(d=>({id:d.id,...d.data()})); if(S.ready && !S.W) render(); }, err=>console.error(err));
   watchUser(S.uid);
