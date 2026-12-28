@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#151515">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Burrows">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Road to Burrows</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -285,13 +291,26 @@ function lib(){
   const p=me(), hid=new Set(p.libHidden||[]), hc=new Set(p.libHiddenCats||[]), out={};
   const add=(k,v)=>{ out[k]=out[k]||[]; for(const n of v) if(!out[k].includes(n)) out[k].push(n); };
   for(const [k,v] of Object.entries(LIBRARY)) add(k,v);
-  for(const [k,v] of Object.entries(S.lib?.cats||{})) add(k,v);
   for(const [k,v] of Object.entries(p.libCats||{})) add(k,v);
   for(const k of Object.keys(out)){ if(hc.has(k)) delete out[k]; else out[k]=out[k].filter(n=>!hid.has(n)); }
   return out;
 }
-const inBase = n => Object.values(LIBRARY).flat().includes(n) || Object.values(S.lib?.cats||{}).flat().includes(n);
-const catInBase = c => !!LIBRARY[c] || !!(S.lib?.cats||{})[c];
+const inBase = n => Object.values(LIBRARY).flat().includes(n);
+const catInBase = c => !!LIBRARY[c];
+const stdCat = n => Object.keys(LIBRARY).find(k=>LIBRARY[k].includes(n));
+// eigen oefeningen van iemand (wat hij zelf toevoegde en niet verwijderde)
+function customOf(uid){ const p=S.profiles[uid]||{}, hid=new Set(p.libHidden||[]), out=[];
+  for(const [c,v] of Object.entries(p.libCats||{})) for(const n of v) if(!hid.has(n)) out.push([c,n]); return out; }
+// oefeningen aan je eigen lijst toevoegen: [[categorie, naam], ...]. Geeft het aantal nieuwe terug (-1 = mislukt).
+async function addExsToMe(pairs){
+  const p=me(), cats=JSON.parse(JSON.stringify(p.libCats||{})), have=new Set(allEx().map(x=>x.toLowerCase()));
+  let hid=[...(p.libHidden||[])], hc=[...(p.libHiddenCats||[])], n=0;
+  for(const [c,name] of pairs){ if(!name || have.has(name.toLowerCase())) continue;
+    hid=hid.filter(x=>x!==name); const sc=stdCat(name);
+    if(sc) hc=hc.filter(x=>x!==sc); else { (cats[c]=cats[c]||[]).push(name); hc=hc.filter(x=>x!==c); }
+    have.add(name.toLowerCase()); n++; }
+  if(!n) return 0;
+  return (await saveProfile({libCats:cats, libHidden:hid, libHiddenCats:hc})) ? n : -1; }
 function allEx(){ return [...new Set(Object.values(lib()).flat())].sort((a,b)=>a.localeCompare(b)); }
 const isCustom = (cat,n) => !(LIBRARY[cat]||[]).includes(n);
 function catOf(n){ for(const [k,v] of Object.entries(lib())) if(v.includes(n)) return k; return null; }
@@ -448,11 +467,18 @@ function nameOf(uid){ const p=S.profiles[uid]; return (p && p.name) || "Iemand";
 const me = () => S.profiles[S.uid] || {};
 async function saveProfile(patch){ const p={...me(), ...patch}; if(await dbSet("profiles/"+S.uid, p)){ S.profiles[S.uid]=p; return true; } return false; }
 const byName = (a,b) => nameOf(a).localeCompare(nameOf(b));
-function friendIds(){ return [...new Set(me().friends||[])].filter(id=>id!==S.uid && S.profiles[id]?.name); }
+// Vriendschap is wederzijds: alleen als jullie elkaar allebei hebben toegevoegd.
+// Wie iemand verwijdert of weigert, zet hem in 'ignored': de ander ziet hem dan niet meer.
+const accepts = id => { const f=S.profiles[id]?.friends; return !Array.isArray(f) || f.includes(S.uid); }; // nog niet gemigreerd = oude groep, accepteert iedereen
+const blockedBy = id => (S.profiles[id]?.ignored||[]).includes(S.uid);
+const named = id => id!==S.uid && !!S.profiles[id]?.name;
+const myFriends = () => new Set(me().friends||[]);
+function friendIds(){ return [...myFriends()].filter(id=>named(id) && accepts(id) && !blockedBy(id)); }
 function crew(){ return [S.uid, ...friendIds()]; }
-function pendingIds(){ const p=me(), f=new Set(p.friends||[]), ig=new Set(p.ignored||[]);
-  return Object.keys(S.profiles).filter(id=>id!==S.uid && S.profiles[id]?.name && !f.has(id) && !ig.has(id)); }
-function ignoredIds(){ const f=new Set(me().friends||[]); return [...new Set(me().ignored||[])].filter(id=>S.profiles[id]?.name && !f.has(id) && id!==S.uid); }
+function pendingIds(){ const f=myFriends(), ig=new Set(me().ignored||[]);   // verzoeken aan mij
+  return Object.keys(S.profiles).filter(id=>named(id) && !f.has(id) && !ig.has(id) && Array.isArray(S.profiles[id].friends) && S.profiles[id].friends.includes(S.uid) && !blockedBy(id)); }
+function sentIds(){ return [...myFriends()].filter(id=>named(id) && !accepts(id) && !blockedBy(id)); }   // mijn verzoeken
+function otherIds(){ const f=myFriends(), pend=new Set(pendingIds()); return Object.keys(S.profiles).filter(id=>named(id) && !f.has(id) && !pend.has(id) && !blockedBy(id)); }
 // workouts op je hoofdscherm: standaard (zonder eigenaar) die je niet verborgen hebt + je eigen
 function myTemplates(){ const hid=new Set(me().hiddenTpl||[]); return S.templates.filter(t=> t.owner ? t.owner===S.uid : !hid.has(t.id)); }
 // PR's op je eigen schema's ten opzichte van alles vóór 'before'
@@ -506,7 +532,7 @@ addEventListener("hashchange", ()=>{ const v=location.hash.slice(1); S.view = ["
 function render(){
   document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on", a.dataset.v===S.view));
   const seenTs = S.profiles[S.uid]?.seen || 0;
-  const unread = S.comments.filter(c=>c.to===S.uid && c.ts>seenTs).length + (S.ready ? pendingIds().length : 0);
+  const unread = S.ready ? S.comments.filter(c=>c.to===S.uid && c.ts>seenTs && friendIds().includes(c.from)).length + pendingIds().length : 0;
   const fa=document.querySelector('#tabs a[data-v=friends]'); fa.querySelector(".dot")?.remove();
   if(unread) fa.insertAdjacentHTML("beforeend", `<span class="dot">${unread}</span>`);
   const app=$("app");
@@ -514,7 +540,14 @@ function render(){
   if(!S.ready){ app.innerHTML=`<div class="empty">Verbinden met de gedeelde database…</div>`; return; }
   if(!S.profiles[S.uid]?.name){ app.innerHTML = viewOnboard(); return; }
   // bestaande gebruikers: iedereen die er al was wordt meteen vriend; wie later instapt moet je accepteren
+  if(!me().libV2 && S.libLoaded && !S.libMig){ S.libMig=true;
+    const used=new Set([...(S.sessions[S.uid]||[]).flatMap(x=>(x.exercises||[]).map(e=>e.name)), ...myTemplates().flatMap(t=>t.exercises.filter(e=>!e.slot).map(e=>e.name))]);
+    const cats=JSON.parse(JSON.stringify(me().libCats||{}));
+    for(const [c,v] of Object.entries(S.lib?.cats||{})) for(const n of v) if(used.has(n) && !inBase(n) && !(cats[c]||[]).includes(n)) (cats[c]=cats[c]||[]).push(n);
+    saveProfile({libCats:cats, libV2:true}).then(render); }
   if(!Array.isArray(me().friends) && !S.mig){ S.mig=true; saveProfile({friends:Object.keys(S.profiles).filter(id=>id!==S.uid && S.profiles[id].name), ignored:me().ignored||[]}).then(render); }
+  const gone=[...myFriends()].filter(blockedBy);
+  if(gone.length && !S.cleaning){ S.cleaning=true; saveProfile({friends:(me().friends||[]).filter(x=>!gone.includes(x))}).finally(()=>{ S.cleaning=false; }); }
   const pb=$("pfbtn"); pb.textContent=initials(nameOf(S.uid)); pb.classList.toggle("on", S.view==="profile");
   $("who").innerHTML = `<b>${esc(nameOf(S.uid))} <span class="inmate">#${inmateNo(S.uid)}</span></b>${plural(sessionsOf(S.uid).length,"training","trainingen")}`;
   if(S.view==="train") app.innerHTML = S.W ? viewWorkout() : viewTrain();
@@ -818,7 +851,7 @@ function viewLib(){
   h+=`<div class="card"><label class="l" for="libNewCat">Nieuwe categorie</label>
     <div class="libadd" style="margin-top:0"><input class="f" id="libNewCat" maxlength="30" placeholder="bijv. Onderarmen" data-enter="libAddCat"><button class="btn sm" data-a="libAddCat">Aanmaken</button></div></div>
     ${nHid?`<button class="btn sm ghost" data-a="libRestore">Verwijderde oefeningen terugzetten (${nHid})</button>`:""}
-    <p class="muted" style="font-size:12px;margin:4px 2px">Dit is jouw eigen lijst: verwijder wat je niet doet en voeg je eigen oefeningen toe. Je vrienden merken daar niets van. Gelogde sets blijven altijd bewaard.</p>`;
+    <p class="muted" style="font-size:12px;margin:4px 2px">Dit is jouw eigen lijst: verwijder wat je niet doet en voeg je eigen oefeningen toe. Je vrienden zien jouw eigen oefeningen niet in hun lijst, maar kunnen ze wel kopiëren via jouw pagina (en jij die van hen). Gelogde sets blijven altijd bewaard.</p>`;
   return h;
 }
 async function addToLib(cat, name){
@@ -863,25 +896,36 @@ function friendRow(id, removable){
     ${removable?`<button class="xbtn" data-a="frRemove" data-id="${esc(id)}" aria-label="${esc(nameOf(id))} verwijderen als vriend">✕</button>`:""}</div>`;
 }
 function viewFriends(){
-  const fr=friendIds().sort(byName), pend=pendingIds().sort(byName), ign=ignoredIds().sort(byName);
-  const toMe=S.comments.filter(c=>c.to===S.uid).sort((a,b)=>b.ts-a.ts);
+  const fr=friendIds().sort(byName), pend=pendingIds().sort(byName), sent=sentIds().sort(byName), oth=otherIds().sort(byName);
+  const toMe=S.comments.filter(c=>c.to===S.uid && fr.includes(c.from)).sort((a,b)=>b.ts-a.ts);
   const seen=S.profiles[S.uid]?.seen||0;
+  const line=(id,btns,sub)=>`<div class="librow"><span class="grow" style="padding:10px 0">${esc(nameOf(id))} <span class="inmate">#${inmateNo(id)}</span>${sub?`<div class="muted" style="font-size:12px">${sub}</div>`:""}</span>${btns}</div>`;
   let h="";
-  if(pend.length) h+=`<h2 class="sec">Nieuwe aanmeldingen</h2>`+pend.map(id=>{ const p=S.profiles[id];
-    return `<div class="card req"><span class="av">${esc(initials(nameOf(id)))}</span><div><b>${esc(nameOf(id))}</b> <span class="inmate">#${inmateNo(id)}</span>
-      <div class="muted">${(p.friends||[]).includes(S.uid)?"Heeft jou als vriend toegevoegd":"Is nieuw bij Road to Burrows"}${p.joined?" · sinds "+esc(fmtDate(new Date(p.joined).toISOString().slice(0,10))):""}</div>
-      <div class="row" style="margin-top:10px"><button class="btn sm pri" data-a="frAccept" data-id="${esc(id)}">✓ Accepteren</button><button class="btn sm" data-a="frIgnore" data-id="${esc(id)}">Negeren</button></div></div></div>`; }).join("");
+  if(pend.length) h+=`<h2 class="sec">Vriendverzoeken</h2>`+pend.map(id=>`<div class="card req"><span class="av">${esc(initials(nameOf(id)))}</span><div><b>${esc(nameOf(id))}</b> <span class="inmate">#${inmateNo(id)}</span>
+      <div class="muted">Wil je vriend worden. Pas als je accepteert, zien jullie elkaars trainingen.</div>
+      <div class="row" style="margin-top:10px"><button class="btn sm pri" data-a="frAccept" data-id="${esc(id)}">✓ Accepteren</button><button class="btn sm" data-a="frIgnore" data-id="${esc(id)}">Weigeren</button></div></div></div>`).join("");
   h+=`<h2 class="sec">Vrienden</h2>` + friendRow(S.uid,false) + fr.map(id=>friendRow(id,true)).join("");
-  if(!fr.length) h+=`<div class="card empty" style="padding:16px">Nog geen vrienden.${ign.length?" Voeg iemand toe uit de lijst hieronder, of nodig je crew uit.":" Nodig je crew uit."}</div>` + shareBlock(true);
-  if(ign.length) h+=`<h2 class="sec">Anderen in de app</h2><div class="card">${ign.map(id=>`<div class="librow"><span class="grow" style="padding:10px 0">${esc(nameOf(id))} <span class="inmate">#${inmateNo(id)}</span></span><button class="btn sm" data-a="frAccept" data-id="${esc(id)}">+ Toevoegen</button></div>`).join("")}</div>`;
+  if(!fr.length) h+=`<div class="card empty" style="padding:16px">Nog geen vrienden.${oth.length?" Stuur iemand hieronder een verzoek, of nodig je crew uit.":" Nodig je crew uit."}</div>` + shareBlock(true);
+  if(sent.length) h+=`<h2 class="sec">Verstuurde verzoeken</h2><div class="card">${sent.map(id=>line(id,`<button class="btn sm ghost" data-a="frCancel" data-id="${esc(id)}">Intrekken</button>`,"Wacht tot "+esc(nameOf(id))+" accepteert")).join("")}</div>`;
+  if(oth.length) h+=`<h2 class="sec">Anderen in de app</h2><div class="card">${oth.map(id=>line(id,`<button class="btn sm" data-a="frAccept" data-id="${esc(id)}">+ Verzoek sturen</button>`)).join("")}</div>`;
   h+=`<h2 class="sec">Berichten aan mij</h2>`;
   h+= toMe.length ? `<div class="card">${toMe.slice(0,30).map(c=>`<div class="cm"${c.ts>seen?' style="border-color:var(--ok)"':""}><div>${esc(c.text)}</div><div class="by">${esc(nameOf(c.from))} · ${new Date(c.ts).toLocaleString("nl-NL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${c.about?" · over "+esc(c.about):""}</div></div>`).join("")}</div>` : `<div class="card empty">Nog geen berichten.</div>`;
   if(toMe.some(c=>c.ts>seen)) markSeen();
   if(fr.length) h+=`<button class="btn sm ghost" style="margin-top:4px" data-a="openShare">+ Iemand uitnodigen</button>`;
   return h;
 }
+function friendExBlock(id){
+  const have=new Set(allEx().map(x=>x.toLowerCase())), all=customOf(id), news=all.filter(([,n])=>!have.has(n.toLowerCase()));
+  if(!all.length) return "";
+  const byCat={}; for(const [c,n] of all) (byCat[c]=byCat[c]||[]).push(n);
+  return `<h2 class="sec">Oefeningen van ${esc(nameOf(id))}</h2><div class="card">
+    <p class="muted" style="margin:0 0 6px;font-size:13px">Eigen oefeningen van ${esc(nameOf(id))}. Kopieer wat je ook wilt doen.</p>
+    ${Object.entries(byCat).map(([c,v])=>`<div class="axh">${esc(c)}</div>${v.map(n=>`<div class="librow"><span class="grow" style="padding:9px 0">${esc(n)}</span>${have.has(n.toLowerCase())?`<span class="muted" style="font-size:13px;padding-right:6px">✓ in je lijst</span>`:`<button class="btn sm" data-a="copyEx" data-c="${esc(c)}" data-n="${esc(n)}">Kopiëren</button>`}</div>`).join("")}`).join("")}
+    ${news.length>1?`<button class="btn sm pri" style="margin-top:10px" data-a="copyAllEx" data-id="${esc(id)}">Alle ${news.length} kopiëren</button>`:""}</div>`;
+}
 function viewFriend(){
   const id=S.friend, own=id===S.uid, ss=sessionsOf(id);
+  if(!own && !friendIds().includes(id)) return `<button class="btn sm ghost" data-a="closeFriend" style="padding-left:0">‹ Vrienden</button><div class="card empty">Je bent (nog) geen vrienden met ${esc(nameOf(id))}. Trainingen zie je pas als jullie elkaar allebei hebben geaccepteerd.</div>`;
   const gs=(S.goals[id]||[]);
   const cm=S.comments.filter(c=>c.to===id).sort((a,b)=>b.ts-a.ts);
   return `<button class="btn sm ghost" data-a="closeFriend" style="padding-left:0">‹ Vrienden</button>
@@ -891,13 +935,14 @@ function viewFriend(){
       <textarea class="f" id="cmT" maxlength="400" placeholder="Sterke bench vandaag!"></textarea>
       <div class="row" style="margin-top:10px"><select class="f grow" id="cmAbout" style="flex:1 1 160px" aria-label="Over"><option value="">Algemeen</option>${ss.slice(0,5).map(s=>`<option value="${esc((s.templateName||"training")+" "+fmtDate(s.date))}">${esc((s.templateName||"training")+" · "+fmtDate(s.date))}</option>`).join("")}</select>
       <button class="btn pri" data-a="sendCm">Versturen</button></div></div>`}
+    ${own?"":friendExBlock(id)}
     ${own?"":`<h2 class="sec">Workouts van ${esc(nameOf(id))}</h2><div class="card">${S.templates.filter(t=>t.owner===id).map(t=>`<div class="sess"><div class="row"><h4 class="grow">${esc(t.name)}</h4><button class="btn sm" data-a="copyTpl" data-id="${esc(t.id)}">Kopiëren</button></div><div class="sx">${esc(t.exercises.map(e=>e.name).join(" · "))}</div></div>`).join("")||`<div class="muted">${esc(nameOf(id))} heeft nog geen eigen workouts.</div>`}</div>`}
     <h2 class="sec">Doelen</h2><div class="card">${gs.length?gs.map(g=>goalRow(id,g,false)).join(""):`<div class="muted">Geen doelen.</div>`}</div>
     <h2 class="sec">Voortgang</h2>${progressBlock(id, S.prog.fex)}
     <h2 class="sec">Trainingen</h2><div class="card">${ss.length?ss.slice(0,12).map(s=>sessRow(s,false)).join(""):`<div class="muted">Nog niets gelogd.</div>`}</div>
     <h2 class="sec">Opmerkingen</h2><div class="card">${cm.length?cm.map(c=>`<div class="cm"><div>${esc(c.text)}</div><div class="by">${esc(nameOf(c.from))} · ${new Date(c.ts).toLocaleString("nl-NL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${c.about?" · over "+esc(c.about):""}${c.from===S.uid?` · <button class="btn sm ghost" style="min-height:28px;padding:0 4px;font-size:12px" data-a="delCm" data-id="${esc(c.id)}">verwijder</button>`:""}</div></div>`).join(""):`<div class="muted">Nog geen opmerkingen.</div>`}</div>
     ${!own&&friendIds().includes(id)?`<button class="btn sm ghost danger" data-a="frRemove" data-id="${esc(id)}">Verwijderen als vriend</button>`:""}
-    ${!own&&!friendIds().includes(id)?`<button class="btn pri wide" data-a="frAccept" data-id="${esc(id)}">+ Toevoegen als vriend</button>`:""}`;
+`;
 }
 
 // ---------- profiel
@@ -1108,7 +1153,13 @@ const A = {
   async copyTpl(el){ const t=S.templates.find(x=>x.id===el.dataset.id); if(!t) return;
     const taken=myTemplates().some(x=>x.name===t.name);
     const data={name:taken?t.name+" ("+nameOf(t.owner)+")":t.name, exercises:JSON.parse(JSON.stringify(t.exercises)), order:myTemplates().length+1, owner:S.uid, copiedFrom:t.id};
+    // oefeningen uit die workout die jij nog niet hebt, komen ook in je lijst
+    const own=Object.fromEntries(customOf(t.owner).map(([c,n])=>[n,c]));
+    await addExsToMe(t.exercises.filter(e=>!e.slot).map(e=>[own[e.name]||stdCat(e.name)||"Overig", e.name]));
     if(await dbSet("templates/"+uidGen(), data)) toast(`${data.name} staat nu bij je workouts`); },
+  async copyEx(el){ const r=await addExsToMe([[el.dataset.c, el.dataset.n]]); if(r>0){ toast(`${el.dataset.n} staat nu in je oefeningen`); render(); } },
+  async copyAllEx(el){ const have=new Set(allEx().map(x=>x.toLowerCase())); const r=await addExsToMe(customOf(el.dataset.id).filter(([,n])=>!have.has(n.toLowerCase())));
+    if(r>0){ toast(`${r} oefeningen gekopieerd`); render(); } },
   goProfile(){ location.hash="profile"; },
   pfSch(el){ const id=el.dataset.id, a=S.pfSch; const i=a.indexOf(id); if(i>=0) a.splice(i,1); else a.push(id); el.classList.toggle("on", i<0); $("pfMain").innerHTML=pfMainText(); },
   async pfSave(){
@@ -1123,10 +1174,12 @@ const A = {
       exp:$("pfExp").value||null, perWeek:num($("pfDays").value), schemes:[...S.pfSch], weightLog:log};
     if(await saveProfile(patch)){ S.pfSch=null; toast("Profiel opgeslagen"); render(); } },
   async frAccept(el){ const id=el.dataset.id, p=me();
-    if(await saveProfile({friends:[...new Set([...(p.friends||[]), id])], ignored:(p.ignored||[]).filter(x=>x!==id)})){ toast(`${nameOf(id)} is nu je vriend`); render(); } },
+    if(await saveProfile({friends:[...new Set([...(p.friends||[]), id])], ignored:(p.ignored||[]).filter(x=>x!==id)})){ toast(accepts(id)?`${nameOf(id)} is nu je vriend`:`Verzoek verstuurd naar ${nameOf(id)}`); render(); } },
   async frIgnore(el){ const id=el.dataset.id, p=me();
-    if(await saveProfile({ignored:[...new Set([...(p.ignored||[]), id])]})){ toast("Genegeerd. Toevoegen kan later nog bij Vrienden."); render(); } },
-  async frRemove(el){ const id=el.dataset.id, p=me(); if(!confirmInline(`${nameOf(id)} verwijderen als vriend?`)) return;
+    if(await saveProfile({ignored:[...new Set([...(p.ignored||[]), id])]})){ toast("Verzoek geweigerd"); render(); } },
+  async frCancel(el){ const id=el.dataset.id, p=me();
+    if(await saveProfile({friends:(p.friends||[]).filter(x=>x!==id)})){ toast("Verzoek ingetrokken"); render(); } },
+  async frRemove(el){ const id=el.dataset.id, p=me(); if(!confirmInline(`${nameOf(id)} verwijderen? Jullie zien elkaar dan niet meer.`)) return;
     if(await saveProfile({friends:(p.friends||[]).filter(x=>x!==id), ignored:[...new Set([...(p.ignored||[]), id])]})){ if(S.friend===id) stopFriend(); toast(`${nameOf(id)} is geen vriend meer`); render(); } },
   tUp(el){ const i=+el.dataset.i, a=S.edit.exercises; [a[i-1],a[i]]=[a[i],a[i-1]]; renderEditor(); },
   tDel(el){ S.edit.exercises.splice(+el.dataset.i,1); renderEditor(); },
@@ -1196,7 +1249,7 @@ async function boot(hot){
   db.collection("profiles").onSnapshot(snap=>{ S.profiles={}; for(const d of snap.docs){ S.profiles[d.id]=d.data(); watchUser(d.id); } if(!S.ready && !snap.metadata?.fromCache) done(); else if(S.ready && !(S.W&&S.view==="train")) render(); },
     err=>{ console.error(err); S.err="Geen toegang tot de gedeelde gegevens."; render(); });
   db.collection("templates").onSnapshot(snap=>{ S.templates=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||99)-(b.order||99)); if(!S.ready && !snap.metadata?.fromCache) done(); else if(S.ready && !S.W) render(); }, err=>console.error(err));
-  db.collection("settings").onSnapshot(snap=>{ const d=snap.docs.find(x=>x.id==="hero"); S.hero=d?d.data():{}; const L=snap.docs.find(x=>x.id==="library"); S.lib=L?L.data():{cats:{}}; if(S.ready && !S.W) render(); }, err=>console.error(err));
+  db.collection("settings").onSnapshot(snap=>{ const d=snap.docs.find(x=>x.id==="hero"); S.hero=d?d.data():{}; const L=snap.docs.find(x=>x.id==="library"); S.lib=L?L.data():{cats:{}}; S.libLoaded=true; if(S.ready && !S.W) render(); }, err=>console.error(err));
   window.claude.use("assets").then(a=>{ S.assets=a; if(S.ready && !S.W) render(); }).catch(()=>{});
   db.collection("comments").onSnapshot(snap=>{ S.comments=snap.docs.map(d=>({id:d.id,...d.data()})); if(S.ready && !S.W) render(); }, err=>console.error(err));
   watchUser(S.uid);
@@ -1204,5 +1257,6 @@ async function boot(hot){
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 }
 </script>
+<script>if("serviceWorker" in navigator) addEventListener("load", ()=>Promise.resolve().catch(()=>{}));</script>
 </body>
 </html>
